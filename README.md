@@ -18,6 +18,8 @@
 ## qwen4-inkling-27b
 
 글: [Inkling-2-Mini](https://jaymunsh.tistory.com/83)
+
+
 글: [Qwen4-35B-A3B 공개: 공식 벤치마크와 독립 측정, 로컬 실행 요건을 맞대 봤다](https://jaymunsh.tistory.com/84)
 
 - [비교 페이지](https://jaymunsh.github.io/jaymunsh-tistory/qwen4-inkling-27b/) — 같은 랜딩 페이지 과제를 세 모델에 맡긴 결과와 수치
