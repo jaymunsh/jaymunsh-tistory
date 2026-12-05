@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>늦가을, 간사이 — 오사카 · 교토 · 나라 (2026년 11월)</title>
+<meta name="description" content="2026년 11월, 오사카·교토·나라를 잇는 늦가을 여행. 단풍, 가을 야경, 먹거리, 교통, 실용 정보를 한 페이지에." />
+<style>
+  /* ============ Reset & tokens ============ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #17100d;
+    --bg-2:      #1f1611;
+    --surface:   #271c15;
+    --surface-2: #31231a;
+    --line:      rgba(255, 224, 196, 0.12);
+    --line-soft: rgba(255, 224, 196, 0.07);
+    --text:      #f4e9df;
+    --text-dim:  #c2ac9d;
+    --text-faint:#8f7d70;
+    --accent:    #e8843c;   /* 단풍 주황 */
+    --accent-2:  #c8452f;   /* 단풍 붉은색 */
+    --gold:      #d9a441;
+    --green:     #8fae6b;
+    --shadow:    0 18px 50px -18px rgba(0,0,0,.7);
+    --radius:    16px;
+    --radius-sm: 10px;
+    --maxw:      1180px;
+    --header-h:  64px;
+    --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+            "Noto Sans KR", "Segoe UI", Roboto, "Malgun Gothic", sans-serif;
+  }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    letter-spacing: -0.01em;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+
+  /* ============ Layout helpers ============ */
+  .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 22px; }
+  section { scroll-margin-top: calc(var(--header-h) + 14px); }
+  .section { padding: clamp(56px, 8vw, 104px) 0; }
+  .section.alt { background: var(--bg-2); }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent);
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--accent); border-radius: 2px; }
+
+  .section h2 {
+    font-size: clamp(28px, 4.4vw, 44px);
+    line-height: 1.15; font-weight: 800; letter-spacing: -0.02em;
+    margin: 14px 0 12px;
+  }
+  .section .lead { color: var(--text-dim); font-size: clamp(15px, 1.6vw, 17.5px); max-width: 62ch; }
+  .section-head { margin-bottom: clamp(28px, 4vw, 46px); }
+
+  /* ============ Header / nav ============ */
+  .site-header {
+    position: fixed; inset: 0 0 auto 0; z-index: 100;
+    height: var(--header-h);
+    display: flex; align-items: center;
+    background: rgba(23,16,13,.55);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    border-bottom: 1px solid transparent;
+    transition: background .3s ease, border-color .3s ease, box-shadow .3s ease;
+  }
+  .site-header.scrolled {
+    background: rgba(20,13,10,.86);
+    border-bottom-color: var(--line-soft);
+    box-shadow: 0 10px 30px -20px rgba(0,0,0,.9);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.02em; font-size: 17px; }
+  .brand .mark {
+    width: 30px; height: 30px; border-radius: 9px; flex: none;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid; place-items: center; color: #fff; font-size: 15px;
+    box-shadow: 0 6px 18px -6px rgba(232,132,60,.6);
+  }
+  .brand small { display: block; font-size: 10.5px; font-weight: 600; color: var(--text-faint); letter-spacing: .12em; }
+
+  .nav-links { display: flex; align-items: center; gap: 4px; }
+  .nav-links a {
+    padding: 9px 13px; border-radius: 9px; font-size: 14px; font-weight: 600;
+    color: var(--text-dim); transition: color .2s, background .2s;
+  }
+  .nav-links a:hover { color: var(--text); background: rgba(255,255,255,.05); }
+  .nav-links a.active { color: var(--accent); }
+  .nav-cta {
+    margin-left: 8px; padding: 9px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff !important;
+    box-shadow: 0 8px 20px -8px rgba(232,132,60,.7);
+  }
+  .nav-cta:hover { filter: brightness(1.08); background: linear-gradient(135deg, var(--accent), var(--accent-2)) !important; }
+
+  .nav-toggle {
+    display: none; width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--line);
+    background: rgba(255,255,255,.04); color: var(--text); align-items: center; justify-content: center;
+  }
+  .nav-toggle svg { width: 20px; height: 20px; }
+
+  /* ============ Hero ============ */
+  .hero {
+    position: relative; min-height: 100svh; display: flex; align-items: flex-end;
+    padding: calc(var(--header-h) + 40px) 0 0; overflow: hidden; isolation: isolate;
+  }
+  .hero-bg { position: absolute; inset: 0; z-index: -2; }
+  .hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background:
+      linear-gradient(180deg, rgba(23,16,13,.55) 0%, rgba(23,16,13,.25) 32%, rgba(23,16,13,.72) 78%, var(--bg) 100%),
+      linear-gradient(90deg, rgba(23,16,13,.6), rgba(23,16,13,.1));
+  }
+  .hero-inner { padding-bottom: clamp(40px, 7vw, 84px); }
+  .hero .kicker {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; letter-spacing: .04em;
+    background: rgba(23,16,13,.5); border: 1px solid var(--line); backdrop-filter: blur(6px);
+    color: var(--gold);
+  }
+  .hero h1 {
+    font-size: clamp(40px, 8.4vw, 88px); line-height: 1.02; font-weight: 800; letter-spacing: -.03em;
+    margin: 20px 0 16px; max-width: 15ch;
+    text-shadow: 0 2px 30px rgba(0,0,0,.5);
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p.sub { font-size: clamp(15.5px, 2vw, 20px); color: #f0e4da; max-width: 52ch; text-shadow: 0 2px 18px rgba(0,0,0,.5); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px; border-radius: 999px;
+    font-size: 15px; font-weight: 700; border: 1px solid transparent; transition: transform .15s, filter .2s, background .2s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 12px 30px -10px rgba(232,132,60,.7); }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-ghost { background: rgba(255,255,255,.06); border-color: var(--line); color: var(--text); backdrop-filter: blur(6px); }
+  .btn-ghost:hover { background: rgba(255,255,255,.11); }
+
+  .hero-stats { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 34px; }
+  .hero-stats .stat { display: flex; flex-direction: column; }
+  .hero-stats .stat b { font-size: 20px; font-weight: 800; }
+  .hero-stats .stat span { font-size: 12.5px; color: var(--text-dim); }
+
+  .hero-credit { margin-top: 26px; font-size: 12px; color: rgba(244,233,223,.6); }
+  .hero-credit a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
+
+  .scroll-cue {
+    position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
+    width: 26px; height: 42px; border: 2px solid rgba(255,255,255,.4); border-radius: 14px;
+    display: grid; place-items: start center; padding-top: 7px;
+  }
+  .scroll-cue span { width: 3px; height: 8px; border-radius: 3px; background: rgba(255,255,255,.7); animation: cue 1.6s infinite; }
+  @keyframes cue { 0%{opacity:0; transform: translateY(-4px);} 40%{opacity:1;} 100%{opacity:0; transform: translateY(8px);} }
+
+  /* ============ Cards & grids ============ */
+  .grid { display: grid; gap: 18px; }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius);
+    padding: 22px; transition: transform .2s, border-color .2s, background .2s;
+  }
+  .card:hover { transform: translateY(-3px); border-color: var(--line); background: var(--surface-2); }
+  .card h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+  .card p { color: var(--text-dim); font-size: 14px; }
+  .card .tag {
+    display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 10px;
+  }
+  .card .meta { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line-soft); display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  .card .meta div { font-size: 12.5px; color: var(--text-faint); }
+  .card .meta b { display: block; color: var(--text); font-size: 14px; font-weight: 700; }
+
+  /* City header row */
+  .city-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 26px; }
+  .city-head .route { font-size: 13px; color: var(--text-faint); }
+  .city-head .route b { color: var(--text-dim); }
+
+  /* Photo figure */
+  figure.ph {
+    position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line-soft);
+    background: var(--surface); cursor: zoom-in;
+  }
+  figure.ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  figure.ph:hover img { transform: scale(1.05); }
+  figure.ph figcaption {
+    position: absolute; inset: auto 0 0 0; padding: 26px 14px 11px;
+    background: linear-gradient(0deg, rgba(15,10,8,.85), rgba(15,10,8,0));
+    font-size: 12px; color: #efe3d8; display: flex; flex-direction: column; gap: 2px;
+  }
+  figure.ph figcaption .t { font-weight: 700; font-size: 13px; }
+  figure.ph figcaption .c { color: rgba(239,227,216,.62); font-size: 11px; }
+  figure.ph .zoom {
+    position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 8px;
+    background: rgba(15,10,8,.5); backdrop-filter: blur(4px); display: grid; place-items: center;
+    color: #fff; opacity: 0; transition: opacity .2s;
+  }
+  figure.ph:hover .zoom { opacity: 1; }
+  figure.ph .zoom svg { width: 15px; height: 15px; }
+
+  .photo-grid { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
+  .photo-grid .ph { aspect-ratio: 4 / 3; }
+  .photo-grid .ph.wide { grid-column: span 2; aspect-ratio: 16 / 9; }
+  .photo-grid .ph.tall { grid-row: span 2; aspect-ratio: auto; }
+
+  /* Food strip */
+  .food { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
+  .food .ph { aspect-ratio: 1 / 1; }
+
+  /* ============ Tables ============ */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line-soft); border-radius: var(--radius); background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 560px; }
+  th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  thead th { background: var(--surface-2); font-weight: 700; color: var(--text); font-size: 12.5px; letter-spacing: .03em; white-space: nowrap; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: rgba(255,255,255,.02); }
+  td b { color: var(--text); }
+  td .dim { color: var(--text-faint); }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .pill.ok { background: rgba(143,174,107,.16); color: var(--green); }
+  .pill.est { background: rgba(217,164,65,.16); color: var(--gold); }
+  .pill.ex { background: rgba(232,132,60,.16); color: var(--accent); }
+
+  /* ============ Autumn / illumination ============ */
+  .illum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .illum .card { position: relative; overflow: hidden; }
+  .illum .card .date { font-size: 12px; color: var(--gold); font-weight: 700; letter-spacing: .04em; }
+  .illum .card .price { margin-top: 12px; font-size: 15px; font-weight: 800; color: var(--accent); }
+  .illum .card .note { margin-top: 8px; font-size: 12.5px; color: var(--text-dim); }
+
+  .momiji { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; align-items: stretch; }
+  .momiji .panel { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 24px; }
+  .momiji .panel h3 { font-size: 17px; margin-bottom: 14px; }
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .timeline .row { display: grid; grid-template-columns: 120px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px dashed var(--line-soft); }
+  .timeline .row:last-child { border-bottom: none; }
+  .timeline .row .when { font-weight: 800; color: var(--accent); font-size: 14px; }
+  .timeline .row .what { color: var(--text-dim); font-size: 13.5px; }
+  .timeline .row .what b { color: var(--text); }
+
+  .weather { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 22px; }
+  .weather .w { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius-sm); padding: 16px; text-align: center; }
+  .weather .w .city { font-size: 13px; color: var(--text-dim); font-weight: 700; }
+  .weather .w .temp { font-size: 22px; font-weight: 800; margin: 6px 0 2px; }
+  .weather .w .temp small { font-size: 13px; color: var(--text-faint); font-weight: 600; }
+  .weather .w .rain { font-size: 12px; color: var(--text-faint); }
+
+  /* ============ Transport ============ */
+  .transport-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .pass-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 22px; }
+  .pass { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius-sm); padding: 18px; }
+  .pass h4 { font-size: 15px; font-weight: 800; }
+  .pass .p-price { color: var(--accent); font-weight: 800; font-size: 15px; margin: 6px 0; }
+  .pass .p-desc { font-size: 12.5px; color: var(--text-dim); }
+
+  /* ============ Practical ============ */
+  .practical { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .practical .card ul { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 9px; }
+  .practical .card li { position: relative; padding-left: 20px; font-size: 13.5px; color: var(--text-dim); }
+  .practical .card li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+  .practical .card li b { color: var(--text); }
+
+  /* ============ Credits ============ */
+  .credits-note { color: var(--text-dim); font-size: 14px; max-width: 70ch; margin-bottom: 22px; }
+  .credits-note a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
+  .credit-table { min-width: 640px; }
+  .credit-table td .lic { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,.06); color: var(--text-dim); white-space: nowrap; }
+  .credit-table a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
+
+  /* ============ Footer ============ */
+  .site-footer { background: #120c09; border-top: 1px solid var(--line-soft); padding: 40px 0 46px; }
+  .site-footer .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+  .site-footer p { color: var(--text-faint); font-size: 13px; }
+  .site-footer .brand { font-size: 15px; }
+
+  /* ============ Reveal animation ============ */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .scroll-cue span { animation: none; }
+  }
+
+  /* ============ Lightbox ============ */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 200; display: none;
+    background: rgba(10,6,4,.9); backdrop-filter: blur(8px);
+    align-items: center; justify-content: center; padding: 24px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox .lb-inner { max-width: min(1000px, 92vw); max-height: 88vh; display: flex; flex-direction: column; gap: 12px; }
+  .lightbox img { max-width: 100%; max-height: 76vh; object-fit: contain; border-radius: 12px; box-shadow: var(--shadow); }
+  .lightbox .lb-cap { color: var(--text-dim); font-size: 13px; text-align: center; }
+  .lightbox .lb-cap b { color: var(--text); }
+  .lightbox .lb-close {
+    position: absolute; top: 20px; right: 22px; width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(255,255,255,.08); border: 1px solid var(--line); color: #fff; font-size: 22px; line-height: 1;
+  }
+  .lightbox .lb-close:hover { background: rgba(255,255,255,.16); }
+
+  /* ============ Responsive ============ */
+  @media (max-width: 980px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .photo-grid { grid-template-columns: repeat(2, 1fr); }
+    .photo-grid .ph.wide { grid-column: span 2; }
+    .illum, .practical { grid-template-columns: repeat(2, 1fr); }
+    .momiji { grid-template-columns: 1fr; }
+    .transport-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .nav-links {
+      position: fixed; inset: var(--header-h) 0 auto 0; flex-direction: column; align-items: stretch; gap: 2px;
+      background: rgba(20,13,10,.98); backdrop-filter: blur(16px); padding: 14px 18px 22px;
+      border-bottom: 1px solid var(--line); transform: translateY(-12px); opacity: 0; pointer-events: none;
+      transition: transform .25s ease, opacity .25s ease;
+    }
+    .nav-links.open { transform: none; opacity: 1; pointer-events: auto; }
+    .nav-links a { padding: 13px 14px; font-size: 15px; }
+    .nav-cta { margin: 8px 0 0; text-align: center; }
+    .nav-toggle { display: inline-flex; }
+    .grid-3, .grid-2, .grid-4, .illum, .practical, .food, .pass-list, .weather { grid-template-columns: 1fr; }
+    .photo-grid { grid-template-columns: 1fr; }
+    .photo-grid .ph.wide, .photo-grid .ph.tall { grid-column: auto; grid-row: auto; }
+    .photo-grid .ph { aspect-ratio: 16 / 10; }
+    .food .ph { aspect-ratio: 16 / 10; }
+    .hero-stats { gap: 12px 20px; }
+    .hero-stats .stat b { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="top">
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="맨 위로">
+      <span class="mark" aria-hidden="true">🍁</span>
+      <span>간사이 늦가을<small>OSAKA · KYOTO · NARA</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="주 메뉴">
+      <a href="#overview">한눈에</a>
+      <a href="#autumn">단풍·야경</a>
+      <a href="#osaka">오사카</a>
+      <a href="#kyoto">교토</a>
+      <a href="#nara">나라</a>
+      <a href="#transport">교통</a>
+      <a href="#practical">실용</a>
+      <a href="#credits">사진 출처</a>
+      <a href="#autumn" class="nav-cta">11월 일정 보기</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <img src="source/images/kiyomizu-autumn.jpg" alt="11월, 단풍으로 물든 교토 기요미즈데라" />
+  </div>
+  <div class="container hero-inner">
+    <span class="kicker">2026년 11월 · 늦가을 간사이</span>
+    <h1>단풍이 물드는<br>오사카, 교토, <em>나라</em></h1>
+    <p class="sub">철도로 30~60분, 한 도시에서 묵고 세 도시를 누비는 간사이. 11월의 붉은 단풍, 밤의 조명, 그리고 먹거리까지 — 늦가을 여행의 모든 것을 한 페이지에 담았습니다.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#autumn">단풍·야경 일정 보기</a>
+      <a class="btn btn-ghost" href="#osaka">도시별 명소 둘러보기</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>3개 도시</b><span>오사카 · 교토 · 나라</span></div>
+      <div class="stat"><b>29~80분</b><span>도시간 철도 소요</span></div>
+      <div class="stat"><b>11/21~30</b><span>기요미즈데라 가을 야간 관람</span></div>
+      <div class="stat"><b>12/11 무렵</b><span>교토 단풍 절정(예보)</span></div>
+    </div>
+    <p class="hero-credit">배경 사진: 기요미즈데라, 11월 — <a href="https://commons.wikimedia.org/wiki/File:Kiyomizu-dera,_Kyoto,_November_2016_-01.jpg" target="_blank" rel="noopener">Martin Falbisoner</a>, CC BY-SA 4.0</p>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span></span></div>
+</section>
+
+<!-- ================= OVERVIEW ================= -->
+<section class="section" id="overview">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">간사이 한눈에</span>
+      <h2>세 도시, 하나의 여행</h2>
+      <p class="lead">간사이는 일본 서쪽의 오사카·교토·나라·고베 등을 묶어 부르는 지역이다. 세 도시는 철도로 30~60분 거리라, 한 도시에 묵으면서 나머지를 당일로 다녀오는 여행자가 많다.</p>
+    </div>
+
+    <div class="grid grid-3 reveal">
+      <div class="card">
+        <span class="tag">오사카</span>
+        <h3>먹거리와 네온의 도시</h3>
+        <p>도톤보리, 구로몬 시장, 오사카성. 오코노미야키·타코야키·쿠시카츠가 있는, 밤이 더 화려한 도시.</p>
+        <div class="meta">
+          <div><b>공항 직결</b>난카이 라피트</div>
+          <div><b>숙박 추천</b>난바 · 우메다</div>
+        </div>
+      </div>
+      <div class="card">
+        <span class="tag">교토</span>
+        <h3>단풍과 고찰의 도시</h3>
+        <p>후시미이나리, 기요미즈데라, 기온. 11월 중하순이 전통적인 단풍 절정기인, 간사이 가을의 중심.</p>
+        <div class="meta">
+          <div><b>오사카에서</b>게이한·한큐·JR</div>
+          <div><b>숙박</b>교토역 앞</div>
+        </div>
+      </div>
+      <div class="card">
+        <span class="tag">나라</span>
+        <h3>사슴과 고대 유적</h3>
+        <p>도다이지, 가스가타이샤, 나라 공원의 사슴. 긴테쓰나라역에서 걸어서 도는 반나절 코스.</p>
+        <div class="meta">
+          <div><b>오사카에서</b>긴테쓰 약 40분</div>
+          <div><b>당일치기</b>권장</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:26px;">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>구간</th><th>대표 철도</th><th>소요</th><th>요금(편도, 성인)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>간사이공항 → 오사카 난바</b></td><td>난카이 라피트</td><td>약 34~38분</td><td>1,490엔 <span class="pill est">추정</span></td></tr>
+            <tr><td><b>오사카(요도야바시) → 교토(기온시조)</b></td><td>게이한 특급</td><td>약 50분</td><td>430엔 <span class="pill ex">예시</span></td></tr>
+            <tr><td><b>오사카(우메다) → 교토(가와라마치)</b></td><td>한큐 특급</td><td>약 44분</td><td>410엔 <span class="pill ex">예시</span></td></tr>
+            <tr><td><b>오사카역 → 교토역</b></td><td>JR 신쾌속</td><td>약 29분</td><td>580엔 <span class="pill ex">예시</span></td></tr>
+            <tr><td><b>오사카난바 → 긴테쓰나라</b></td><td>긴테쓰 쾌속급행</td><td>약 40분</td><td>680엔 <span class="pill est">추정</span></td></tr>
+            <tr><td><b>교토역 → 긴테쓰나라</b></td><td>긴테쓰 급행</td><td>약 45분</td><td>760엔 <span class="pill ex">예시</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AUTUMN ================= -->
+<section class="section alt" id="autumn">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">가을의 하이라이트</span>
+      <h2>단풍과 밤의 조명</h2>
+      <p class="lead">11월은 하순으로 갈수록 기온이 떨어지고 아침저녁 일교차가 크다. 교토의 단풍은 11월 중하순이 절정이고, 주요 사찰은 밤에 특별 조명을 켠다.</p>
+    </div>
+
+    <div class="momiji reveal">
+      <div class="panel">
+        <h3>🍁 교토 단풍 예보 (2026)</h3>
+        <div class="timeline">
+          <div class="row"><span class="when">11월 중순</span><span class="what"><b>아라시야마</b>부터 물들기 시작 (tenki.jp 기준 11/13 무렵)</span></div>
+          <div class="row"><span class="when">11월 중하순</span><span class="what"><b>도후쿠지 · 에이칸도 · 히가시야마</b> 전통적인 절정기</span></div>
+          <div class="row"><span class="when">11/27 무렵</span><span class="what"><b>은행나무</b> 절정 (JMC 발표)</span></div>
+          <div class="row"><span class="when">12/11 무렵</span><span class="what"><b>붉은 단풍</b> 절정 — 평년(12/5)보다 늦은 해</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>🌙 가을 야간 조명(라이트업)</h3>
+        <div class="timeline">
+          <div class="row"><span class="when">10/23~12/13</span><span class="what"><b>고다이지</b> · 17:00~21:30 입장, 정원 프로젝션 매핑</span></div>
+          <div class="row"><span class="when">11/20~12/6</span><span class="what"><b>에이칸도</b> · 17:30~20:30 입장, "단풍의 에이칸도"</span></div>
+          <div class="row"><span class="when">11/21~11/30</span><span class="what"><b>기요미즈데라</b> · ~21:00 입장, 예약 불필요</span></div>
+        </div>
+        <p style="margin-top:14px; font-size:12.5px; color:var(--text-faint);">단풍철 주말·연휴에는 교토 주요 명소가 매우 붐빈다. 11/21(토)~23(월)은 일본 3연휴다.</p>
+      </div>
+    </div>
+
+    <div class="weather reveal">
+      <div class="w"><div class="city">오사카</div><div class="temp">17.8° <small>/ 10.2°</small></div><div class="rain">강수량 72.5mm</div></div>
+      <div class="w"><div class="city">교토</div><div class="temp">16.9° <small>/ 7.9°</small></div><div class="rain">강수량 74mm</div></div>
+      <div class="w"><div class="city">나라</div><div class="temp">16.5° <small>/ 6.5°</small></div><div class="rain">강수량 65mm</div></div>
+    </div>
+    <p style="margin-top:14px; font-size:12.5px; color:var(--text-faint);">11월 평년 최고/최저 기온. 한 달에 비 오는 날 7~10일. 겉옷과 방수가 필요한 날씨다.</p>
+  </div>
+</section>
+
+<!-- ================= OSAKA ================= -->
+<section class="section" id="osaka">
+  <div class="container">
+    <div class="city-head reveal">
+      <div>
+        <span class="eyebrow">도시 01</span>
+        <h2 style="font-size:clamp(28px,4.4vw,44px); line-height:1.15; font-weight:800; letter-spacing:-.02em; margin:14px 0 10px;">오사카</h2>
+        <p class="lead">도톤보리의 네온, 구로몬 시장의 아침, 오사카성의 단풍. 밤이 깊을수록 살아나는 도시.</p>
+      </div>
+      <div class="route">숙박 <b>난바·우메다</b> · 공항 직결 <b>난카이 라피트</b></div>
+    </div>
+
+    <div class="photo-grid reveal">
+      <figure class="ph wide" data-src="source/images/dotonbori-night.jpg" data-title="도톤보리, 밤" data-credit="Martin Falbisoner · CC BY-SA 4.0">
+        <img src="source/images/dotonbori-night.jpg" alt="밤의 도톤보리 운하와 네온사인" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+        <figcaption><span class="t">도톤보리 · 에비스바시</span><span class="c">Martin Falbisoner · CC BY-SA 4.0</span></figcaption>
+      </figure>
+      <figure class="ph" data-src="source/images/osaka-castle-autumn.jpg" data-title="단풍 속 오사카성" data-credit="勇寿憲 · CC BY-SA 3.0">
+        <img src="source/images/osaka-castle-autumn.jpg" alt="단풍 속 오사카성" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+        <figcaption><span class="t">가을의 오사카성</span><span class="c">勇寿憲 · CC BY-SA 3.0</span></figcaption>
+      </figure>
+      <figure class="ph" data-src="source/images/kuromon.jpg" data-title="구로몬 시장" data-credit="Mr.ちゅらさん · CC BY-SA 4.0">
+        <img src="source/images/kuromon.jpg" alt="구로몬 시장" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+        <figcaption><span class="t">구로몬 시장</span><span class="c">Mr.ちゅらさん · CC BY-SA 4.0</span></figcaption>
+      </figure>
+      <figure class="ph" data-src="source/images/umeda-night-view.jpg" data-title="우메다 야경" data-credit="掬茶 · CC BY-SA 4.0">
+        <img src="source/images/umeda-night-view.jpg" alt="우메다 스카이빌딩에서 본 야경" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+        <figcaption><span class="t">우메다 스카이빌딩 야경</span><span class="c">掬茶 · CC BY-SA 4.0</span></figcaption>
+      </figure>
+      <figure class="ph" data-src="source/images/shinsekai.jpg" data-title="신세카이와 쓰텐카쿠" data-credit="Sakai Yayoi · CC0">
+        <img src="source/images/shinsekai.jpg" alt="신세카이와 쓰텐카쿠" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+        <figcaption><span class="t">신세카이 · 쓰텐카쿠</span><span class="c">Sakai Yayoi · CC0</span></figcaption>
+      </figure>
+      <figure class="ph" data-src="source/images/shinsaibashi.jpg" data-title="신사이바시스지" data-credit="Mc681 · CC BY-SA 4.0">
+        <img src="source/images/shinsaibashi.jpg" alt="신사이바시스지 상점가" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+        <figcaption><span class="t">신사이바시스지</span><span class="c">Mc681 · CC BY-SA 4.0</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="food reveal">
+      <figure class="ph" data-src="source/images/okonomiyaki.jpg" data-title="오코노미야키" data-credit="Joli Rumi · CC BY-SA 4.0">
+        <img src="source/images/okonomiyaki.jpg" alt="오코노미야키" loading="lazy" />
+        <figcaption><span class="t">오코노미야키</span><span class="c">Joli Rumi · CC BY-SA 4.0</span></figcaption>
+      </figure>
+      <figure class="ph" data-src="source/images/takoyaki.jpg" data-title="타코야키" data-credit="City Foodsters · CC BY 2.0">
+        <img src="source/images/takoyaki.jpg" alt="타코야키" loading="lazy" />
+        <figcaption><span class="t">타코야키</span><span class="c">City Foodsters · CC BY 2.0</span></figcaption>
+      </figure>
+      <figure class="ph" data-src="source/images/kushikatsu.jpg" data-title="쿠시카츠" data-credit="Ajay Suresh · CC BY 2.0">
+        <img src="source/images/kushikatsu.jpg" alt="쿠시카츠" loading="lazy" />
+        <figcaption><span class="t">쿠시카츠</span><span class="c">Ajay Suresh · CC BY 2.0</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="reveal" style="margin-top:26px;">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>명소</th><th>가까운 역</th><th>운영</th><th>요금</th><th>메모</th></tr></thead>
+          <tbody>
+            <tr><td><b>도톤보리 · 에비스바시</b></td><td>난바</td><td>상시</td><td>무료</td><td class="dim">글리코 간판, 17시 이후 가장 붐빔</td></tr>
+            <tr><td><b>오사카성 천수각</b></td><td>다니마치욘초메</td><td>09:00~18:00</td><td>1,200엔 <span class="pill est">추정</span></td><td class="dim">공원 산책은 무료</td></tr>
+            <tr><td><b>우메다 스카이빌딩</b></td><td>우메다</td><td>09:30~22:30</td><td>2,000엔 <span class="pill est">추정</span></td><td class="dim">지상 173m 옥외 회랑</td></tr>
+            <tr><td><b>신세카이 · 쓰텐카쿠</b></td><td>도부쓰엔마에</td><td>전망대 10:00~20:00</td><td>1,200엔 <span class="pill ex">예시</span></td><td class="dim">쿠시카츠 거리</td></tr>
+            <tr><td><b>구로몬 시장</b></td><td>닛폰바시</td><td>대개 09~17시</td><td>무료</td><td class="dim">오전이 활기, 현금 위주</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KYOTO ================= -->
+<section class="section alt" id="kyoto">
+  <div class="container">
+    <div class="city-head reveal">
+      <div>
+        <span class="eyebrow">도시 02</span>
+        <h2 style="font-size:clamp(28px,4.4vw,44px); line-height:1.15; font-weight:800; letter-spacing:-.02em; margin:14px 0 10px;">교토</h2>
+        <p class="lead">후시미이나리의 도리이, 기요미즈데라의 단풍, 기온의 골목. 간사이 가을의 심장.</p>
+      </div>
+      <div class="route">오사카에서 <b>게이한·한큐·JR</b> · 숙박 <b>교토역 앞</b></div>
+    </div>
+
+    <div class="photo-grid reveal">
+      <figure class="ph wide" data-src="source/images/fushimi-inari.jpg" data-title="후시미이나리 도리이 길" data-credit="Basile Morin · CC BY-SA 4.0">
+        <img src="source/images/fushimi-inari.jpg" alt="후시미이나리 도리이 길" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+        <figcaption><span class="t">후시미이나리 신사</span><span class="c">Basile Morin · CC BY-SA 4.0</span></figcaption>
+      </figure>
+      <figure class="ph" data-src="source/images/kiyomizu-autumn.jpg" data-title="단풍과 기요미즈데라" data-credit="Martin Falbisoner · CC BY-SA 4.0">
+        <img src="source/images/kiyomizu-autumn.jpg" alt="단풍과 기요미즈데라" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+        <figcaption><span class="t">기요미즈데라, 11월</span><span class="c">Martin Falbisoner · CC BY-SA 4.0</span></figcaption>
+      </figure>
+      <figure class="ph" data-src="source/images/kodaiji.jpg" data-title="고다이지 정원 단풍" data-credit="lumoplank · CC0">
+        <img src="source/images/kodaiji.jpg" alt="고다이지 정원 단풍" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+        <figcaption><span class="t">고다이지 정원</span><span class="c">lumoplank · CC0</span></figcaption>
+      </figure>
+      <figure class="ph" data-src="source/images/sannenzaka.jpg" data-title="산넨자카 골목" data-credit="Andrea Schaffer · CC BY 2.0">
+        <img src="source/images/sannenzaka.jpg" alt="산넨자카 골목" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+        <figcaption><span class="t">산넨자카</span><span class="c">Andrea Schaffer · CC BY 2.0</span></figcaption>
+      </figure>
+      <figure class="ph" data-src="source/images/gion.jpg" data-title="기온 하나미코지" data-credit="HAGAT hOMSZE · CC0">
+        <img src="source/images/gion.jpg" alt="기온 하나미코지 목조 가옥" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+        <figcaption><span class="t">기온 하나미코지</span><span class="c">HAGAT hOMSZE · CC0</span></figcaption>
+      </figure>
+      <figure class="ph" data-src="source/images/nishiki.jpg" data-title="니시키 시장" data-credit="Pitan · CC BY-SA 3.0">
+        <img src="source/images/nishiki.jpg" alt="니시키 시장" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+        <figcaption><span class="t">니시키 시장</span><span class="c">Pitan · CC BY-SA 3.0</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="food reveal">
+      <figure class="ph" data-src="source/images/yudofu.jpg" data-title="유도후 정식" data-credit="ZhengZhou · CC BY-SA 4.0">
+        <img src="source/images/yudofu.jpg" alt="유도후 정식" loading="lazy" />
+        <figcaption><span class="t">유도후 정식</span><span class="c">ZhengZhou · CC BY-SA 4.0</span></figcaption>
+      </figure>
+      <figure class="ph" data-src="source/images/umeda-sky.jpg" data-title="우메다 스카이빌딩" data-credit="Martin Falbisoner · CC BY-SA 4.0">
+        <img src="source/images/umeda-sky.jpg" alt="우메다 스카이빌딩" loading="lazy" />
+        <figcaption><span class="t">우메다 스카이빌딩</span><span class="c">Martin Falbisoner · CC BY-SA 4.0</span></figcaption>
+      </figure>
+      <figure class="ph" data-src="source/images/osaka-castle.jpg" data-title="오사카성 천수각" data-credit="lienyuan lee · CC BY 3.0">
+        <img src="source/images/osaka-castle.jpg" alt="오사카성 천수각" loading="lazy" />
+        <figcaption><span class="t">오사카성 천수각</span><span class="c">lienyuan lee · CC BY 3.0</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="reveal" style="margin-top:26px;">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>명소</th><th>가까운 역</th><th>운영</th><th>요금</th><th>메모</th></tr></thead>
+          <tbody>
+            <tr><td><b>후시미이나리 신사</b></td><td>게이한 후시미이나리</td><td>24시간</td><td>무료</td><td class="dim">09시 이후 급격히 붐빔</td></tr>
+            <tr><td><b>기요미즈데라</b></td><td>기요미즈고조 도보 25분</td><td>06:00~18:00</td><td>500엔 <span class="pill est">추정</span></td><td class="dim">야간 특별 관람 11/21~30</td></tr>
+            <tr><td><b>고다이지</b></td><td>산넨자카 도보 10분</td><td>주간 09:00~17:30</td><td>주간 600엔 / 야간 800엔</td><td class="dim">정원, 대나무 숲</td></tr>
+            <tr><td><b>에이칸도</b></td><td>지하철 게아게 도보 15분</td><td>주간 09:00~17:00</td><td>1,000엔</td><td class="dim">"단풍의 에이칸도"</td></tr>
+            <tr><td><b>아라시야마 대나무 숲</b></td><td>한큐/JR 아라시야마</td><td>상시</td><td>무료</td><td class="dim">오전 일찍이 한산</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NARA ================= -->
+<section class="section" id="nara">
+  <div class="container">
+    <div class="city-head reveal">
+      <div>
+        <span class="eyebrow">도시 03</span>
+        <h2 style="font-size:clamp(28px,4.4vw,44px); line-height:1.15; font-weight:800; letter-spacing:-.02em; margin:14px 0 10px;">나라</h2>
+        <p class="lead">긴테쓰나라역에서 동쪽으로 펼쳐진 나라 공원. 사슴, 도다이지, 가스가타이샤를 걸어서 도는 반나절.</p>
+      </div>
+      <div class="route">오사카난바에서 <b>긴테쓰 약 40분</b> · 당일치기 권장</div>
+    </div>
+
+    <div class="photo-grid reveal">
+      <figure class="ph wide" data-src="source/images/nara-deer-autumn.jpg" data-title="단풍 아래 사슴" data-credit="Marek Ślusarczyk (Tupungato) · CC BY 3.0">
+        <img src="source/images/nara-deer-autumn.jpg" alt="단풍 아래 나라 공원 사슴" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+        <figcaption><span class="t">나라 공원 사슴, 단풍 아래</span><span class="c">Marek Ślusarczyk (Tupungato) · CC BY 3.0</span></figcaption>
+      </figure>
+      <figure class="ph" data-src="source/images/todaiji.jpg" data-title="도다이지 대불전" data-credit="Zairon · CC BY 4.0">
+        <img src="source/images/todaiji.jpg" alt="도다이지 대불전" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+        <figcaption><span class="t">도다이지 대불전</span><span class="c">Zairon · CC BY 4.0</span></figcaption>
+      </figure>
+      <figure class="ph" data-src="source/images/kasuga-taisha.jpg" data-title="가스가타이샤 등롱" data-credit="Zairon · CC BY 4.0">
+        <img src="source/images/kasuga-taisha.jpg" alt="가스가타이샤 등롱" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+        <figcaption><span class="t">가스가타이샤</span><span class="c">Zairon · CC BY 4.0</span></figcaption>
+      </figure>
+      <figure class="ph" data-src="source/images/nara-autumn.jpg" data-title="가을 나라 공원" data-credit="Martin Falbisoner · CC BY-SA 4.0">
+        <img src="source/images/nara-autumn.jpg" alt="11월의 나라 공원" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+        <figcaption><span class="t">11월의 나라 공원</span><span class="c">Martin Falbisoner · CC BY-SA 4.0</span></figcaption>
+      </figure>
+      <figure class="ph" data-src="source/images/kakinoha-sushi.jpg" data-title="가키노하스시" data-credit="Kyu3a · CC BY-SA 4.0">
+        <img src="source/images/kakinoha-sushi.jpg" alt="가키노하스시" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+        <figcaption><span class="t">가키노하스시</span><span class="c">Kyu3a · CC BY-SA 4.0</span></figcaption>
+      </figure>
+      <figure class="ph" data-src="source/images/shika-senbei.jpg" data-title="사슴 센베이" data-credit="TR15336300101 · CC BY-SA 4.0">
+        <img src="source/images/shika-senbei.jpg" alt="사슴 센베이" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+        <figcaption><span class="t">사슴 센베이</span><span class="c">TR15336300101 · CC BY-SA 4.0</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="reveal" style="margin-top:26px;">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>명소</th><th>긴테쓰나라역에서</th><th>운영</th><th>요금</th><th>메모</th></tr></thead>
+          <tbody>
+            <tr><td><b>나라 공원 (사슴)</b></td><td>도보 5분~</td><td>상시</td><td>무료, 센베이 200엔</td><td class="dim">사슴은 야생동물, 센베이 들고 있으면 몰려듦</td></tr>
+            <tr><td><b>도다이지 대불전</b></td><td>도보 20분</td><td>11~3월 08:00~17:00</td><td>800엔</td><td class="dim">세계 최대급 목조 건물, 개문 직후 한산</td></tr>
+            <tr><td><b>가스가타이샤</b></td><td>도보 30분</td><td>경내 06:30~17:00</td><td>경내 무료</td><td class="dim">석등롱 참배길, 청동 등롱</td></tr>
+            <tr><td><b>고후쿠지</b></td><td>도보 5분</td><td>국보관 09:00~17:00</td><td>경내 무료</td><td class="dim">오층탑</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRANSPORT ================= -->
+<section class="section alt" id="transport">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">이동</span>
+      <h2>공항에서 도시까지</h2>
+      <p class="lead">간사이공항에서 시내로, 그리고 도시와 도시를 잇는 철도. 환율 기준 100엔 = 920원(예시).</p>
+    </div>
+
+    <div class="photo-grid reveal" style="grid-template-columns:repeat(4,1fr);">
+      <figure class="ph" data-src="source/images/kansai-airport.jpg" data-title="간사이공항 T1" data-credit="Wpcpey · CC BY 3.0">
+        <img src="source/images/kansai-airport.jpg" alt="간사이공항 제1터미널 내부" loading="lazy" />
+        <figcaption><span class="t">간사이공항 T1</span><span class="c">Wpcpey · CC BY 3.0</span></figcaption>
+      </figure>
+      <figure class="ph" data-src="source/images/rapit.jpg" data-title="난카이 라피트" data-credit="Ogiyoshisan · CC BY-SA 3.0">
+        <img src="source/images/rapit.jpg" alt="난카이 라피트 열차" loading="lazy" />
+        <figcaption><span class="t">난카이 라피트</span><span class="c">Ogiyoshisan · CC BY-SA 3.0</span></figcaption>
+      </figure>
+      <figure class="ph" data-src="source/images/keihan.jpg" data-title="게이한 특급" data-credit="Tennen-Gas · CC BY-SA 3.0">
+        <img src="source/images/keihan.jpg" alt="게이한 8000계 특급" loading="lazy" />
+        <figcaption><span class="t">게이한 특급</span><span class="c">Tennen-Gas · CC BY-SA 3.0</span></figcaption>
+      </figure>
+      <figure class="ph" data-src="source/images/kintetsu-nara.jpg" data-title="긴테쓰나라역" data-credit="Degueulasse · CC BY 3.0">
+        <img src="source/images/kintetsu-nara.jpg" alt="긴테쓰나라역 입구" loading="lazy" />
+        <figcaption><span class="t">긴테쓰나라역</span><span class="c">Degueulasse · CC BY 3.0</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="transport-grid reveal" style="margin-top:26px;">
+      <div class="table-wrap" style="border-radius:var(--radius);">
+        <table style="min-width:0;">
+          <thead><tr><th>수단</th><th>도착지</th><th>소요</th><th>요금</th></tr></thead>
+          <tbody>
+            <tr><td><b>난카이 라피트</b></td><td>난바</td><td>34~38분</td><td>1,490엔</td></tr>
+            <tr><td><b>JR 하루카</b></td><td>교토</td><td>약 80분</td><td>2,900엔</td></tr>
+            <tr><td><b>리무진 버스</b></td><td>교토</td><td>약 90분</td><td>2,800엔</td></tr>
+            <tr><td><b>리무진 버스</b></td><td>난바</td><td>약 50분</td><td>1,800엔</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap" style="border-radius:var(--radius);">
+        <table style="min-width:0;">
+          <thead><tr><th>도시간</th><th>노선</th><th>소요</th><th>요금</th></tr></thead>
+          <tbody>
+            <tr><td><b>오사카 → 교토</b></td><td>JR 신쾌속</td><td>29분</td><td>580엔</td></tr>
+            <tr><td><b>오사카 → 교토</b></td><td>게이한 특급</td><td>50분</td><td>430엔</td></tr>
+            <tr><td><b>오사카 → 나라</b></td><td>긴테쓰 쾌속급행</td><td>40분</td><td>680엔</td></tr>
+            <tr><td><b>교토 → 나라</b></td><td>긴테쓰 급행</td><td>45분</td><td>760엔</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="pass-list reveal">
+      <div class="pass"><h4>ICOCA 교통카드</h4><div class="p-price">2,000엔</div><div class="p-desc">JR·지하철·사철·버스·편의점. 보증금 500엔 포함, 공항에서 구매.</div></div>
+      <div class="pass"><h4>교토·오사카 관광 패스 1일</h4><div class="p-price">2,160엔</div><div class="p-desc">게이한 전선 + 오사카 메트로·버스. 2026-04-01~2027-03-31 판매.</div></div>
+      <div class="pass"><h4>오사카 주유 패스 1일</h4><div class="p-price">3,500엔</div><div class="p-desc">오사카 메트로·버스 + 시설 무료입장. 2일권 5,000엔.</div></div>
+      <div class="pass"><h4>긴테쓰 레일 패스 1일</h4><div class="p-price">1,800엔</div><div class="p-desc">긴테쓰 전선(오사카·나라·교토). 단기 체류 외국인만.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRACTICAL ================= -->
+<section class="section" id="practical">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">알아두면 좋은 것</span>
+      <h2>실용 정보</h2>
+      <p class="lead">입국, 면세, 결제, 매너, 보험·통신. 2026년 제도가 바뀐 부분이 있으니 꼭 확인해.</p>
+    </div>
+
+    <div class="practical reveal">
+      <div class="card">
+        <span class="tag">입국 · 면세</span>
+        <h3>새 면세 제도</h3>
+        <ul>
+          <li>한국 여권 <b>90일 이내 무비자</b>. Visit Japan Web QR 등록 권장.</li>
+          <li><b>2026-11-01부터</b> 가게에서 소비세 10% 내고, 출국 시 공항 세관에서 환급.</li>
+          <li>영수증 QR을 J-TaxRefund에 등록. 구매 시 <b>여권 제시</b> 그대로.</li>
+          <li>세관 확인에 시간이 들으니 <b>출국일 공항 도착을 여유 있게</b>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">결제 · 통신</span>
+        <h3>현금과 데이터</h3>
+        <ul>
+          <li>대형 상점·편의점은 카드·간편결제. <b>시장·노점·작은 식당은 현금</b> 위주.</li>
+          <li>편의점 ATM에서 해외 카드로 엔화 인출 가능.</li>
+          <li>전압 100V, A형 콘센트 — <b>돼지코 어댑터</b> 필요.</li>
+          <li>eSIM·포켓 와이파이·로밍 중 선택. 4일 기준 7,000~20,000원.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">매너 · 안전</span>
+        <h3>일본에서</h3>
+        <ul>
+          <li>오사카 에스컬레이터는 <b>오른쪽</b>에 서고 왼쪽을 비운다(도쿄와 반대).</li>
+          <li>길에 쓰레기통이 거의 없다. <b>걸으며 먹기 금지</b> 거리 있음.</li>
+          <li>절·신사 경내, 기온 사유 골목은 <b>촬영 제한</b>.</li>
+          <li>경찰 110 / 구급·화재 119. 분실은 파출소에서 <b>신고서</b> 발급.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CREDITS ================= -->
+<section class="section alt" id="credits">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">사진 출처</span>
+      <h2>이미지 크레딧</h2>
+      <p class="credits-note">이 페이지의 모든 사진은 <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>에서 받아 각 라이선스(CC BY, CC BY-SA, CC0)를 따릅니다. 각 사진 아래에 저작자와 라이선스를 표기했으며, 원본 메타데이터는 <code>source/images/CREDITS.json</code>에 있습니다.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="credit-table">
+        <thead><tr><th>사진</th><th>제목</th><th>저작자</th><th>라이선스</th><th>원본</th></tr></thead>
+        <tbody id="creditBody"><!-- JS fills --></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container foot">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">🍁</span><span>간사이 늦가을</span></a>
+    <p>2026년 11월 오사카·교토·나라 여행 안내 · 조사 기준 2026-10-25</p>
+    <p>요금·시각은 기준 데이터이며 실제와 다를 수 있습니다.</p>
+  </div>
+</footer>
+
+<!-- ================= LIGHTBOX ================= -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+  <button class="lb-close" id="lbClose" aria-label="닫기">&times;</button>
+  <div class="lb-inner">
+    <img id="lbImg" src="" alt="" />
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Mobile nav ---------- */
+  var toggle = document.getElementById("navToggle");
+  var links = document.getElementById("navLinks");
+  toggle.addEventListener("click", function () {
+    var open = links.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  links.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      links.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  /* ---------- Sticky header shadow ---------- */
+  var header = document.querySelector(".site-header");
+  function onScroll() {
+    header.classList.toggle("scrolled", window.scrollY > 24);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Reveal on scroll ---------- */
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* ---------- Scrollspy ---------- */
+  var navAnchors = Array.prototype.slice.call(links.querySelectorAll('a[href^="#"]'));
+  var sections = navAnchors
+    .map(function (a) { return document.querySelector(a.getAttribute("href")); })
+    .filter(Boolean);
+  if ("IntersectionObserver" in window && sections.length) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          var id = "#" + e.target.id;
+          navAnchors.forEach(function (a) {
+            a.classList.toggle("active", a.getAttribute("href") === id);
+          });
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+    sections.forEach(function (s) { spy.observe(s); });
+  }
+
+  /* ---------- Lightbox ---------- */
+  var lb = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lbImg");
+  var lbCap = document.getElementById("lbCap");
+  var lbClose = document.getElementById("lbClose");
+  var lastFocus = null;
+
+  function openLb(figure) {
+    var src = figure.getAttribute("data-src");
+    if (!src) return;
+    lastFocus = document.activeElement;
+    lbImg.src = src;
+    lbImg.alt = figure.querySelector("img") ? figure.querySelector("img").alt : "";
+    var title = figure.getAttribute("data-title") || "";
+    var credit = figure.getAttribute("data-credit") || "";
+    lbCap.innerHTML = "<b>" + title + "</b>" + (credit ? " · " + credit : "");
+    lb.classList.add("open");
+    lb.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    lbClose.focus();
+  }
+  function closeLb() {
+    lb.classList.remove("open");
+    lb.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll("figure.ph").forEach(function (f) {
+    f.addEventListener("click", function () { openLb(f); });
+    f.setAttribute("tabindex", "0");
+    f.setAttribute("role", "button");
+    f.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(f); }
+    });
+  });
+  lbClose.addEventListener("click", closeLb);
+  lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && lb.classList.contains("open")) closeLb();
+  });
+
+  /* ---------- Credits table (from CREDITS.json data, inlined) ---------- */
+  var credits = [
+    { f: "dotonbori-night.jpg", t: "도톤보리, 밤", a: "Martin Falbisoner", l: "CC BY-SA 4.0", u: "https://commons.wikimedia.org/wiki/File:Dotonbori,_Osaka,_at_night,_November_2016.jpg" },
+    { f: "fushimi-inari.jpg", t: "후시미이나리 도리이 길", a: "Basile Morin", l: "CC BY-SA 4.0", u: "https://commons.wikimedia.org/wiki/File:Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg" },
+    { f: "gion.jpg", t: "기온 하나미코지", a: "HAGAT hOMSZE", l: "CC0", u: "https://commons.wikimedia.org/wiki/File:JP_%E6%97%A5%E6%9C%AC_Japan_%E4%BA%AC%E9%83%BD_Kyoto_Higashiyama-ku_Gion_%E8%8A%B1%E8%A6%8B%E5%B0%8F%E8%B7%AF%E9%80%9A_Hanamikoji_Dori_10am_morning_June_2026_N13P_21.jpg" },
+    { f: "kakinoha-sushi.jpg", t: "가키노하스시", a: "Kyu3a", l: "CC BY-SA 4.0", u: "https://commons.wikimedia.org/wiki/File:Kakinoha-zushi_-_2.jpg" },
+    { f: "kansai-airport.jpg", t: "간사이공항 T1", a: "Wpcpey", l: "CC BY 3.0", u: "https://commons.wikimedia.org/wiki/File:Kansai_International_Airport_Terminal_1_Interior1_2014.jpg" },
+    { f: "kasuga-taisha.jpg", t: "가스가타이샤 등롱", a: "Zairon", l: "CC BY 4.0", u: "https://commons.wikimedia.org/wiki/File:Nara_Kasuga-taisha_Main_Sanctuary_Lanterns_1.jpg" },
+    { f: "keihan.jpg", t: "게이한 특급", a: "Tennen-Gas", l: "CC BY-SA 3.0", u: "https://commons.wikimedia.org/wiki/File:Keihan_8000_Series_EMU_015.JPG" },
+    { f: "kintetsu-nara.jpg", t: "긴테쓰나라역", a: "Degueulasse", l: "CC BY 3.0", u: "https://commons.wikimedia.org/wiki/File:Kintetsu_Nara_station_20140902.jpg" },
+    { f: "kiyomizu-autumn.jpg", t: "기요미즈데라, 11월", a: "Martin Falbisoner", l: "CC BY-SA 4.0", u: "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera,_Kyoto,_November_2016_-01.jpg" },
+    { f: "kodaiji.jpg", t: "고다이지 정원", a: "lumoplank", l: "CC0", u: "https://commons.wikimedia.org/wiki/File:Kodai-ji,_Kyoto_-_Kodaiji7301.jpg" },
+    { f: "kuromon.jpg", t: "구로몬 시장", a: "Mr.ちゅらさん", l: "CC BY-SA 4.0", u: "https://commons.wikimedia.org/wiki/File:Osaka_Kuromon_Ichiba_Market_2017-12_(1).jpg" },
+    { f: "kushikatsu.jpg", t: "쿠시카츠", a: "Ajay Suresh", l: "CC BY 2.0", u: "https://commons.wikimedia.org/wiki/File:Kushikatsu_-_Shinsekai_(28289215848).jpg" },
+    { f: "nara-autumn.jpg", t: "11월의 나라 공원", a: "Martin Falbisoner", l: "CC BY-SA 4.0", u: "https://commons.wikimedia.org/wiki/File:Nara_Park,_November_2016.jpg" },
+    { f: "nara-deer-autumn.jpg", t: "단풍 아래 사슴", a: "Marek Ślusarczyk (Tupungato)", l: "CC BY 3.0", u: "https://commons.wikimedia.org/wiki/File:003_Nara_deer_in_Japan_-_deer_of_Nara_Park_under_autumn_leaves.jpg" },
+    { f: "nishiki.jpg", t: "니시키 시장", a: "Pitan", l: "CC BY-SA 3.0", u: "https://commons.wikimedia.org/wiki/File:Nishiki_ichiba_kyoto.jpg" },
+    { f: "okonomiyaki.jpg", t: "오코노미야키", a: "Joli Rumi", l: "CC BY-SA 4.0", u: "https://commons.wikimedia.org/wiki/File:Okonomiyaki_-a_Japanese_savory_pancake_in_Osaka,_Japan.jpg" },
+    { f: "osaka-castle-autumn.jpg", t: "가을의 오사카성", a: "勇寿憲", l: "CC BY-SA 3.0", u: "https://commons.wikimedia.org/wiki/File:%E7%A7%8B%E3%81%AE%E5%A4%A7%E9%98%AA%E5%9F%8E_-_panoramio.jpg" },
+    { f: "osaka-castle.jpg", t: "오사카성 천수각", a: "lienyuan lee", l: "CC BY 3.0", u: "https://commons.wikimedia.org/wiki/File:The_Main_Tower_of_Osaka_Castle_%E5%A4%A7%E9%98%AA%E5%9F%8E%E5%A4%A9%E5%AE%88%E9%96%A3_-_panoramio.jpg" },
+    { f: "rapit.jpg", t: "난카이 라피트", a: "Ogiyoshisan", l: "CC BY-SA 3.0", u: "https://commons.wikimedia.org/wiki/File:Nankai_50000_Rapit_in_Imamiyaebisu_Station_DSCN3249_20120831.JPG" },
+    { f: "sannenzaka.jpg", t: "산넨자카", a: "Andrea Schaffer", l: "CC BY 2.0", u: "https://commons.wikimedia.org/wiki/File:Sannenzaka_street,_Kyoto_(3811257874).jpg" },
+    { f: "shika-senbei.jpg", t: "사슴 센베이", a: "TR15336300101", l: "CC BY-SA 4.0", u: "https://commons.wikimedia.org/wiki/File:Shika_senbei_2017.jpg" },
+    { f: "shinsaibashi.jpg", t: "신사이바시스지", a: "Mc681", l: "CC BY-SA 4.0", u: "https://commons.wikimedia.org/wiki/File:Shinsaibashi-suji_201408.JPG" },
+    { f: "shinsekai.jpg", t: "신세카이 · 쓰텐카쿠", a: "Sakai Yayoi", l: "CC0", u: "https://commons.wikimedia.org/wiki/File:Shinsekai_and_Tsutenkaku_Tower.jpg" },
+    { f: "takoyaki.jpg", t: "타코야키", a: "City Foodsters", l: "CC BY 2.0", u: "https://commons.wikimedia.org/wiki/File:Honkeohtako%27s_takoyaki,_Osaka;_December_2013_(04).jpg" },
+    { f: "todaiji.jpg", t: "도다이지 대불전", a: "Zairon", l: "CC BY 4.0", u: "https://commons.wikimedia.org/wiki/File:Nara_Todai-ji_Daibutsuden_Exterior_South_Side_12.jpg" },
+    { f: "umeda-night-view.jpg", t: "우메다 야경", a: "掬茶", l: "CC BY-SA 4.0", u: "https://commons.wikimedia.org/wiki/File:Night_view_from_Umeda_Sky_Building_(south_side)_20250830.jpg" },
+    { f: "umeda-sky.jpg", t: "우메다 스카이빌딩", a: "Martin Falbisoner", l: "CC BY-SA 4.0", u: "https://commons.wikimedia.org/wiki/File:Umeda_Sky_Building,_Osaka,_November_2016_-02.jpg" },
+    { f: "yudofu.jpg", t: "유도후 정식", a: "ZhengZhou", l: "CC BY-SA 4.0", u: "https://commons.wikimedia.org/wiki/File:Yudofu_meal_set_in_Kyoto.jpg" }
+  ];
+  var body = document.getElementById("creditBody");
+  if (body) {
+    var html = "";
+    credits.forEach(function (c) {
+      html += '<tr>' +
+        '<td><b>' + c.t + '</b><br><span class="dim">' + c.f + '</span></td>' +
+        '<td>' + c.t + '</td>' +
+        '<td>' + c.a + '</td>' +
+        '<td><span class="lic">' + c.l + '</span></td>' +
+        '<td><a href="' + c.u + '" target="_blank" rel="noopener">Commons</a></td>' +
+        '</tr>';
+    });
+    body.innerHTML = html;
+  }
+})();
+</script>
+</body>
+</html>

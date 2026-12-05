@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>같은 과제, 세 모델의 랜딩 페이지</title>
+<style>
+  :root { --bg:#fafaf8; --fg:#1d1d1f; --muted:#666; --line:#e2e2dc; --card:#fff; --accent:#b4501e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#16171a; --fg:#ececec; --muted:#a0a0a0; --line:#33353a; --card:#1f2024; --accent:#f08a4b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+  main { max-width: 1080px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: clamp(1.5rem, 4vw, 2.1rem); line-height:1.3; margin: 0 0 12px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 12px; }
+  p { margin: 0 0 12px; }
+  .lead { color: var(--muted); max-width: 46em; }
+  a { color: var(--accent); }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: .95rem; }
+  th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  td { font-variant-numeric: tabular-nums; }
+  tr:last-child th, tr:last-child td { border-bottom: 0; }
+  thead th { background: color-mix(in srgb, var(--line) 45%, transparent); }
+  tbody th { font-weight: 600; color: var(--muted); }
+  .note { color: var(--muted); font-size: .9rem; margin-top: 10px; }
+  .cards { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
+  .card h3 { margin: 0 0 4px; font-size: 1.1rem; }
+  .card .sub { color: var(--muted); font-size: .88rem; margin-bottom: 12px; }
+  .shots { display: grid; grid-template-columns: 3fr 1fr; gap: 8px; align-items: start; }
+  .shots img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 4px; }
+  .shots figure { margin: 0; }
+  .shots figcaption { font-size: .75rem; color: var(--muted); text-align: center; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 12px 0; font-size: .92rem; }
+  dt { color: var(--muted); }
+  dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .open { display: inline-block; padding: 8px 14px; border: 1px solid var(--accent); border-radius: 6px; text-decoration: none; font-weight: 600; }
+  .open:hover { background: var(--accent); color: var(--card); }
+  footer { margin-top: 48px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>같은 과제, 세 모델의 랜딩 페이지</h1>
+  <p class="lead">간사이 여행 안내서와 사진으로 늦가을 오사카·교토·나라 랜딩 페이지를 <code>index.html</code> 한 파일로 만들라는 같은 과제를, M1 Max 64GB에서 같은 조건(128K 문맥, KV int8, 추론 강도 low, temperature 0, Qwen Code)으로 세 모델에 맡긴 결과입니다. 모델이 만든 페이지는 고치지 않고 그대로 올렸습니다.</p>
+
+  <h2>수치</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th></th><th>Inkling-2-Mini</th><th>Qwen3.8 27B</th><th>Qwen4 35B-A3B</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>형식·엔진</th><td>UD-Q4_K_M · Splash 1.7.4-m1</td><td>MLX 4-bit · Kapitsa 0.2.37</td><td>MLX 4-bit · Splash 1.7.6-m1</td></tr>
+        <tr><th>생성 속도</th><td>49.6 tok/s</td><td>26.3 tok/s</td><td>95.3 tok/s</td></tr>
+        <tr><th>전체 걸린 시간</th><td>7분 2초</td><td>27분 37초</td><td>23분 50초</td></tr>
+        <tr><th>첫 요청 첫 토큰</th><td>23.6초</td><td>123.3초</td><td>12.6초</td></tr>
+        <tr><th>요청 수</th><td>8</td><td>11</td><td>48</td></tr>
+        <tr><th>출력 토큰</th><td>16,525</td><td>31,408</td><td>76,269</td></tr>
+        <tr><th>가장 긴 문맥</th><td>49,965</td><td>67,603</td><td>98,126</td></tr>
+        <tr><th>메모리 최대(wired)</th><td>23.3 GiB</td><td>26.5 GiB</td><td>28.2 GiB</td></tr>
+        <tr><th>측정일</th><td>2026-12-02</td><td>2026-11-19</td><td>2026-12-05</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">각 모델을 한 번씩 돌린 결과입니다. Qwen4는 페이지를 만든 뒤 스스로 렌더링 검사와 수정을 반복해 요청·출력이 많습니다. 엔진 버전이 서로 다릅니다.</p>
+
+  <h2>결과 페이지</h2>
+  <div class="cards">
+    <article class="card">
+      <h3>Inkling-2-Mini</h3>
+      <div class="sub">UD-Q4_K_M · Splash 1.7.4-m1</div>
+      <div class="shots">
+        <figure><img src="shots/inkling-2-mini-desktop.webp" width="1280" height="800" loading="lazy" alt="Inkling-2-Mini 결과 데스크톱 첫 화면"><figcaption>데스크톱 1280</figcaption></figure>
+        <figure><img src="shots/inkling-2-mini-mobile.webp" width="390" height="844" loading="lazy" alt="Inkling-2-Mini 결과 휴대폰 첫 화면"><figcaption>휴대폰 390</figcaption></figure>
+      </div>
+      <dl><dt>파일 크기</dt><dd>30,655바이트</dd><dt>&lt;section&gt; 수</dt><dd>8</dd></dl>
+      <a class="open" href="inkling-2-mini.html">열어 보기</a>
+    </article>
+    <article class="card">
+      <h3>Qwen3.8 27B</h3>
+      <div class="sub">MLX 4-bit · Kapitsa 0.2.37</div>
+      <div class="shots">
+        <figure><img src="shots/qwen38-27b-desktop.webp" width="1280" height="800" loading="lazy" alt="Qwen3.8 27B 결과 데스크톱 첫 화면"><figcaption>데스크톱 1280</figcaption></figure>
+        <figure><img src="shots/qwen38-27b-mobile.webp" width="390" height="844" loading="lazy" alt="Qwen3.8 27B 결과 휴대폰 첫 화면"><figcaption>휴대폰 390</figcaption></figure>
+      </div>
+      <dl><dt>파일 크기</dt><dd>63,412바이트</dd><dt>&lt;section&gt; 수</dt><dd>9</dd></dl>
+      <a class="open" href="qwen38-27b.html">열어 보기</a>
+    </article>
+    <article class="card">
+      <h3>Qwen4 35B-A3B</h3>
+      <div class="sub">MLX 4-bit · Splash 1.7.6-m1</div>
+      <div class="shots">
+        <figure><img src="shots/qwen4-35b-a3b-desktop.webp" width="1280" height="800" loading="lazy" alt="Qwen4 35B-A3B 결과 데스크톱 첫 화면"><figcaption>데스크톱 1280</figcaption></figure>
+        <figure><img src="shots/qwen4-35b-a3b-mobile.webp" width="390" height="844" loading="lazy" alt="Qwen4 35B-A3B 결과 휴대폰 첫 화면"><figcaption>휴대폰 390</figcaption></figure>
+      </div>
+      <dl><dt>파일 크기</dt><dd>90,568바이트</dd><dt>&lt;section&gt; 수</dt><dd>11</dd></dl>
+      <a class="open" href="qwen4-35b-a3b.html">열어 보기</a>
+    </article>
+  </div>
+
+  <footer>
+    <p>관련 글: <a href="https://jaymunsh.tistory.com/83">Inkling-2-Mini 글</a></p>
+    <p>세 페이지가 쓴 사진은 같은 한 벌이며, 출처와 라이선스는 <a href="source/images/CREDITS.json">source/images/CREDITS.json</a>에 있습니다.</p>
+  </footer>
+</main>
+</body>
+</html>

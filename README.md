@@ -14,3 +14,14 @@
 - [c-sushi.html](https://jaymunsh.github.io/jaymunsh-tistory/qwen38-27b-vs-flash-next/c-sushi.html) — 과제 C(뱀파이어 서바이버 미니 게임), Sushi가 만든 "5분의 심연"
 
 랜딩 페이지 사진의 출처와 라이선스는 [source/images/CREDITS.json](qwen38-27b-vs-flash-next/source/images/CREDITS.json)에 있다.
+
+## qwen4-inkling-27b
+
+글: [Inkling-2-Mini](https://jaymunsh.tistory.com/83)
+
+- [비교 페이지](https://jaymunsh.github.io/jaymunsh-tistory/qwen4-inkling-27b/) — 같은 랜딩 페이지 과제를 세 모델에 맡긴 결과와 수치
+- [inkling-2-mini.html](https://jaymunsh.github.io/jaymunsh-tistory/qwen4-inkling-27b/inkling-2-mini.html) — Inkling-2-Mini(UD-Q4_K_M, Splash)가 만든 결과
+- [qwen38-27b.html](https://jaymunsh.github.io/jaymunsh-tistory/qwen4-inkling-27b/qwen38-27b.html) — Qwen3.8 27B(MLX 4-bit, Kapitsa)가 만든 결과
+- [qwen4-35b-a3b.html](https://jaymunsh.github.io/jaymunsh-tistory/qwen4-inkling-27b/qwen4-35b-a3b.html) — Qwen4 35B-A3B(MLX 4-bit, Splash)가 만든 결과
+
+랜딩 페이지 사진의 출처와 라이선스는 [source/images/CREDITS.json](qwen4-inkling-27b/source/images/CREDITS.json)에 있다.
