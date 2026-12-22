@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>뱀파이어 서바이버 - 미니 서바이버</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:100%; height:100%; overflow:hidden; background:#0b0f14; font-family:'Segoe UI', 'Malgun Gothic', Arial, sans-serif; color:#e8eef4; }
+  #game { position:fixed; inset:0; display:block; }
+  /* ---------- HUD ---------- */
+  #hud { position:fixed; top:0; left:0; right:0; padding:12px 16px; pointer-events:none; z-index:5; display:none; }
+  .hud-top { display:flex; align-items:flex-start; gap:16px; justify-content:space-between; }
+  .bars { flex:0 1 420px; min-width:220px; }
+  .bar-label { font-size:12px; font-weight:700; letter-spacing:.08em; margin:6px 0 3px; text-shadow:0 1px 3px #000; display:flex; justify-content:space-between; }
+  .bar { height:14px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.35); border-radius:99px; overflow:hidden; }
+  .bar > div { height:100%; width:0%; transition:width .15s ease; }
+  #hpFill { background:linear-gradient(90deg,#ff4d6d,#ff8a5c); }
+  #xpFill { background:linear-gradient(90deg,#22d3ee,#34d399); }
+  #timer { text-align:center; }
+  #timeText { font-size:38px; font-weight:800; line-height:1; letter-spacing:.04em; text-shadow:0 2px 10px rgba(0,0,0,.8), 0 0 18px rgba(52,211,153,.45); font-variant-numeric:tabular-nums; }
+  #timer small { display:block; font-size:11px; letter-spacing:.25em; opacity:.8; margin-top:4px; font-weight:700; }
+  #stats { text-align:right; font-size:13px; line-height:1.7; text-shadow:0 1px 3px #000; font-variant-numeric:tabular-nums; }
+  #stats b { color:#7dd3fc; }
+  #weapons { display:flex; gap:8px; justify-content:center; margin-top:10px; }
+  .weapon-chip { background:rgba(10,15,22,.72); border:1px solid rgba(255,255,255,.25); border-radius:10px; padding:6px 10px; font-size:12px; font-weight:700; text-shadow:none; backdrop-filter:blur(3px); }
+  .weapon-chip .lv { color:#fbbf24; }
+  .weapon-chip.locked { opacity:.38; }
+  #bossBarWrap { display:none; max-width:640px; margin:12px auto 0; }
+  #bossName { text-align:center; font-weight:800; letter-spacing:.15em; font-size:13px; color:#fca5a5; text-shadow:0 1px 4px #000; margin-bottom:4px; }
+  #bossBar { height:16px; background:rgba(255,255,255,.12); border:1px solid #f87171; border-radius:99px; overflow:hidden; }
+  #bossFill { height:100%; width:100%; background:linear-gradient(90deg,#dc2626,#f97316); transition:width .12s ease; }
+  #hint { position:fixed; bottom:10px; left:50%; transform:translateX(-50%); font-size:12px; opacity:.65; pointer-events:none; z-index:5; text-shadow:0 1px 3px #000; white-space:nowrap; }
+  /* ---------- Overlays ---------- */
+  .overlay { position:fixed; inset:0; z-index:10; display:flex; align-items:center; justify-content:center; background:rgba(4,8,12,.78); backdrop-filter:blur(4px); padding:20px; }
+  .panel { max-width:680px; width:100%; text-align:center; background:rgba(13,20,30,.92); border:1px solid rgba(255,255,255,.18); border-radius:18px; padding:36px 32px; box-shadow:0 20px 60px rgba(0,0,0,.6); }
+  h1 { font-size:clamp(34px,6vw,54px); font-weight:900; letter-spacing:.02em; background:linear-gradient(90deg,#f87171,#fbbf24,#34d399,#22d3ee); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .subtitle { margin-top:10px; font-size:16px; opacity:.85; line-height:1.6; }
+  .rules { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:24px 0; text-align:left; }
+  .rule { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:12px; font-size:13px; line-height:1.55; }
+  .rule b { display:block; margin-bottom:4px; color:#fbbf24; font-size:14px; }
+  kbd { background:#1e293b; border:1px solid #475569; border-bottom-width:3px; border-radius:6px; padding:1px 7px; font-family:inherit; font-size:12px; }
+  button { pointer-events:auto; cursor:pointer; border:0; border-radius:12px; padding:14px 34px; font-size:18px; font-weight:800; color:#06121a; background:linear-gradient(90deg,#34d399,#22d3ee); box-shadow:0 8px 24px rgba(34,211,238,.35); transition:transform .1s, filter .1s; }
+  button:hover { transform:translateY(-2px); filter:brightness(1.1); }
+  button:active { transform:translateY(0); }
+  .result { font-size:clamp(30px,5vw,44px); font-weight:900; margin-bottom:10px; }
+  .win { color:#34d399; } .lose { color:#f87171; }
+  .final-stats { font-size:15px; line-height:1.9; opacity:.9; margin:14px 0 22px; font-variant-numeric:tabular-nums; }
+  /* ---------- Level up ---------- */
+  #levelup { display:none; }
+  #levelup h2 { font-size:32px; font-weight:900; color:#fbbf24; text-shadow:0 0 20px rgba(251,191,36,.5); }
+  #levelup p { opacity:.8; margin:8px 0 22px; }
+  #choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; }
+  .choice { background:rgba(255,255,255,.05); border:2px solid rgba(255,255,255,.16); border-radius:14px; padding:18px 14px; text-align:center; cursor:pointer; transition:all .12s; pointer-events:auto; }
+  .choice:hover, .choice:focus-visible { border-color:#fbbf24; background:rgba(251,191,36,.12); transform:translateY(-4px); outline:none; }
+  .choice .icon { font-size:40px; line-height:1; }
+  .choice .name { font-size:18px; font-weight:800; margin:10px 0 4px; }
+  .choice .tag { display:inline-block; font-size:11px; font-weight:800; letter-spacing:.06em; padding:3px 9px; border-radius:99px; margin-bottom:8px; }
+  .tag.new { background:#065f46; color:#6ee7b7; } .tag.up { background:#78350f; color:#fcd34d; } .tag.stat { background:#1e3a8a; color:#93c5fd; }
+  .choice .desc { font-size:13px; line-height:1.55; opacity:.85; min-height:40px; }
+  .choice .key { margin-top:10px; font-size:12px; opacity:.6; }
+  #pauseOverlay { display:none; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- HUD -->
+<div id="hud">
+  <div class="hud-top">
+    <div class="bars">
+      <div class="bar-label"><span>HP</span><span id="hpText">100 / 100</span></div>
+      <div class="bar"><div id="hpFill"></div></div>
+      <div class="bar-label"><span>XP &nbsp;·&nbsp; Lv <span id="levelText">1</span></span><span id="xpText">0 / 12</span></div>
+      <div class="bar"><div id="xpFill"></div></div>
+    </div>
+    <div id="timer"><div id="timeText">5:00</div><small>SURVIVE</small></div>
+    <div id="stats">
+      처치 <b id="killText">0</b><br>
+      획득 XP <b id="xpTotalText">0</b><br>
+      무기 <b id="weaponCountText">1</b>종
+    </div>
+  </div>
+  <div id="weapons"></div>
+  <div id="bossBarWrap">
+    <div id="bossName">👹 BOSS — 공허의 왕</div>
+    <div id="bossBar"><div id="bossFill"></div></div>
+  </div>
+</div>
+<div id="hint"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> / 방향키 이동 &nbsp;·&nbsp; <kbd>P</kbd> 일시정지 &nbsp;·&nbsp; 무기 자동 공격</div>
+
+<!-- Start -->
+<div class="overlay" id="startOverlay">
+  <div class="panel">
+    <h1>🧛 미니 서바이버</h1>
+    <p class="subtitle">5분 동안 몰려오는 밤의 군주를 버티세요.<br>경험치를 모아 무기를 강화하고, 마지막 보스를 쓰러뜨리세요!</p>
+    <div class="rules">
+      <div class="rule"><b>🎯 목표</b>5분 생존 = 승리<br>보스 처치 시 즉시 승리</div>
+      <div class="rule"><b>⚔️ 무기 3종</b>단검 · 회전검 · 번개<br>자동으로 공격합니다</div>
+      <div class="rule"><b>⬆️ 레벨업</b>XP 젬을 주워<br>3개 중 1개를 선택하세요</div>
+      <div class="rule"><b>⌨️ 조작</b><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 또는<br>방향키 이동 · <kbd>P</kbd> 일시정지</div>
+    </div>
+    <button id="startBtn">▶ 게임 시작</button>
+  </div>
+</div>
+
+<!-- Level up -->
+<div class="overlay" id="levelup">
+  <div class="panel">
+    <h2>⬆️ LEVEL UP!</h2>
+    <p id="levelupSub">보상을 하나 선택하세요</p>
+    <div id="choices"></div>
+  </div>
+</div>
+
+<!-- Pause -->
+<div class="overlay" id="pauseOverlay">
+  <div class="panel">
+    <h2 style="font-size:34px;">⏸ 일시정지</h2>
+    <p class="subtitle" style="margin-bottom:22px;"><kbd>P</kbd> 또는 <kbd>Esc</kbd>를 눌러 계속하세요</p>
+    <button id="resumeBtn">계속하기</button>
+  </div>
+</div>
+
+<!-- End -->
+<div class="overlay" id="endOverlay" style="display:none;">
+  <div class="panel">
+    <div class="result" id="resultTitle">승리!</div>
+    <p class="subtitle" id="resultMsg"></p>
+    <div class="final-stats" id="finalStats"></div>
+    <button id="restartBtn">🔁 다시 시작</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ================= 설정 ================= */
+const TOTAL_TIME = 300; // 5분
+const BOSS_AT = 270;    // 4:30에 보스 등장 (남은 시간 30초)
+const WEAPON_DEFS = {
+  dagger:    { name:'단검',    icon:'🗡️', color:'#fca5a5', desc:lv => `가장 가까운 적에게 날아가는 단검 ${lv}발 발사 (데미지 ${18+(lv-1)*8})` },
+  orbit:     { name:'회전검',  icon:'🌀', color:'#7dd3fc', desc:lv => `주위를 도는 검 ${1+lv}자루 (데미지 ${14+(lv-1)*7})` },
+  lightning: { name:'번개',    icon:'⚡', color:'#fde047', desc:lv => `가까운 적 ${1+lv}곳에 번개 낙뢰 (데미지 ${22+(lv-1)*9})` },
+};
+const MAX_LEVEL = 5;
+
+/* ================= DOM ================= */
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+const $ = id => document.getElementById(id);
+const hudEl=$('hud'), timeText=$('timeText'), hpFill=$('hpFill'), hpText=$('hpText'),
+      xpFill=$('xpFill'), xpText=$('xpText'), levelText=$('levelText'),
+      killText=$('killText'), xpTotalText=$('xpTotalText'), weaponCountText=$('weaponCountText'),
+      weaponsEl=$('weapons'), bossWrap=$('bossBarWrap'), bossFill=$('bossFill'),
+      startOverlay=$('startOverlay'), levelupEl=$('levelup'), pauseOverlay=$('pauseOverlay'),
+      endOverlay=$('endOverlay'), choicesEl=$('choices');
+
+/* ================= 상태 ================= */
+let state = 'start'; // start | playing | levelup | paused | ended
+let W=0, H=0, DPR=1;
+let lastTime=0, shake=0, timeScale=1;
+let keys = new Set();
+let pendingLevels = 0;
+let audioCtx = null;
+
+function resize(){
+  DPR = Math.min(window.devicePixelRatio||1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  canvas.width = Math.round(W*DPR); canvas.height = Math.round(H*DPR);
+  canvas.style.width = W+'px'; canvas.style.height = H+'px';
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+}
+window.addEventListener('resize', resize); resize();
+
+function beep(freq, dur=0.08, type='sine', vol=0.06){
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended') audioCtx.resume();
+    const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type=type; o.frequency.value=freq; g.gain.setValueAtTime(vol, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+dur);
+    o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+dur);
+  }catch(e){/* 사운드 실패 무시 */}
+}
+
+let player, enemies, gems, projectiles, particles, bolts, floaters, boss;
+let elapsed, kills, xpTotal;
+
+function xpNeeded(level){ return Math.floor(12 + (level-1)*8 + Math.pow(level-1,1.7)*3); }
+
+function resetGame(){
+  player = {
+    x:0, y:0, r:16, hp:100, maxHp:100, speed:205, level:1, xp:0, xpNext:xpNeeded(1),
+    dmgMul:1, magnet:70, regen:0, facing:1, hurtCd:0, walkPhase:0, flash:0,
+    weapons:{
+      dagger:{level:1, cd:0, angle:0},
+      orbit:{level:0, angle:0},
+      lightning:{level:0, cd:0},
+    }
+  };
+  enemies=[]; gems=[]; projectiles=[]; particles=[]; bolts=[]; floaters=[];
+  boss=null; elapsed=0; kills=0; xpTotal=0; pendingLevels=0; shake=0;
+  updateWeaponChips();
+}
+
+/* ================= 유틸 ================= */
+const rand=(a,b)=>a+Math.random()*(b-a);
+const dist=(a,b)=>Math.hypot(a.x-b.x, a.y-b.y);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const angleTo=(a,b)=>Math.atan2(b.y-a.y, b.x-a.x);
+
+function addFloater(x,y,text,color){ floaters.push({x,y,text,color:color||'#fff',life:0.8,max:0.8}); }
+function burst(x,y,color,n=10,pow=130){
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2, s=rand(pow*0.3,pow);
+    particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(0.3,0.65),max:0.65,color,r:rand(2,4.5)});
+  }
+}
+function spawnGems(x,y,value){
+  // 큰 젬으로 합쳐주기
+  if(value>=10) gems.push({x:x+rand(-6,6), y:y+rand(-6,6), r:7, value, vx:0, vy:0});
+  else gems.push({x:x+rand(-6,6), y:y+rand(-6,6), r:5, value, vx:0, vy:0});
+}
+
+/* ================= 적 / 보스 ================= */
+function spawnEnemy(forceType){
+  const ang=Math.random()*Math.PI*2;
+  const d=Math.max(W,H)/2 + rand(40,120);
+  const x=player.x+Math.cos(ang)*d, y=player.y+Math.sin(ang)*d;
+  const t = elapsed;
+  let type = forceType || 'normal';
+  if(!forceType){
+    const roll=Math.random();
+    if(t>120 && roll<0.16) type='tank';
+    else if(t>55 && roll<0.42) type='fast';
+  }
+  const hpScale = 1 + (t/60)*0.5;
+  const base = {
+    normal:{r:15, hp:26, speed:78, dmg:10, xp:3, color:'#f87171', score:1},
+    fast:  {r:11, hp:16, speed:138, dmg:7,  xp:2, color:'#fb923c', score:1},
+    tank:  {r:26, hp:130, speed:46, dmg:20, xp:8, color:'#a78bfa', score:2},
+  }[type];
+  enemies.push({
+    x,y,r:base.r, hp:base.hp*hpScale, maxHp:base.hp*hpScale,
+    speed:base.speed*rand(0.9,1.1)*(1+Math.min(0.25,t/600)),
+    dmg:base.dmg, xp:base.xp, color:base.color, type,
+    atkCd:0, orbitHitCd:0, flash:0, phase:Math.random()*Math.PI*2, vx:0, vy:0,
+  });
+}
+function spawnBoss(){
+  if(boss) return;
+  boss = {
+    x:player.x+rand(-1,1)*300, y:player.y-Math.max(260, H/2+60),
+    r:58, hp:3400, maxHp:3400, speed:52, dmg:30, type:'boss', color:'#dc2626',
+    atkCd:0, orbitHitCd:0, flash:0, phase:0, vx:0, vy:0, dashCd:3, summonCd:5, dashing:0,
+  };
+  bossWrap.style.display='block';
+  shake=Math.max(shake,14); beep(90,0.5,'sawtooth',0.12);
+  addFloater(player.x, player.y-40, '👹 보스 출현!', '#fca5a5');
+}
+function damageEnemy(e, dmg, knockX=0, knockY=0){
+  e.hp -= dmg; e.flash = 0.12;
+  if(knockX) { e.x+=knockX; e.y+=knockY; }
+  addFloater(e.x, e.y-e.r-4, Math.round(dmg), '#fff');
+  if(e.hp<=0) killEnemy(e);
+}
+function killEnemy(e){
+  kills++;
+  burst(e.x, e.y, e.color, e.type==='tank'?22:10, e.type==='tank'?180:130);
+  spawnGems(e.x, e.y, e.xp);
+  beep(320+Math.random()*120, 0.05, 'square', 0.02);
+  if(e===boss){
+    spawnGems(boss.x, boss.y, 60);
+    burst(boss.x, boss.y, '#fbbf24', 80, 260);
+    shake=18; boss=null; bossWrap.style.display='none';
+    endGame(true, '👹 보스를 처치했습니다! 밤을 이기셨습니다.');
+  }
+}
+function hurtPlayer(dmg){
+  if(player.hurtCd>0 || state!=='playing') return;
+  player.hp -= dmg; player.hurtCd=0.45; player.flash=0.2; shake=Math.max(shake,7);
+  beep(140,0.12,'sawtooth',0.08);
+  burst(player.x, player.y, '#ff4d6d', 8, 120);
+  if(player.hp<=0){ player.hp=0; endGame(false, '몬스터의 습격에 쓰러졌습니다...'); }
+}
+
+/* ================= 무기 ================= */
+function fireDagger(){
+  const w=player.weapons.dagger; if(w.level===0) return;
+  const targets=[...enemies].sort((a,b)=>dist(a,player)-dist(b,player));
+  if(boss && (!targets.length || dist(boss,player) < dist(targets[0],player))) targets.unshift(boss);
+  if(!targets.length) return;
+  const count=w.level, dmg=(18+(w.level-1)*8)*player.dmgMul;
+  for(let i=0;i<count;i++){
+    const t=targets[i % targets.length];
+    const base=angleTo(player,t);
+    const spread=(i-(count-1)/2)*0.14;
+    projectiles.push({x:player.x, y:player.y, vx:Math.cos(base+spread)*560, vy:Math.sin(base+spread)*560, r:6, dmg, life:1.1, rot:base+spread, color:'#fca5a5'});
+  }
+  beep(700,0.05,'triangle',0.03);
+}
+function updateWeapons(dt){
+  const d=player.weapons.dagger, o=player.weapons.orbit, l=player.weapons.lightning;
+  if(d.level>0){
+    d.cd-=dt;
+    if(d.cd<=0){ fireDagger(); d.cd=Math.max(0.22, 0.55-(d.level-1)*0.06); }
+  }
+  if(o.level>0){
+    o.angle += dt*(2.4+(o.level-1)*0.35);
+  }
+  if(l.level>0){
+    l.cd-=dt;
+    if(l.cd<=0){
+      const pool=[...enemies, ...(boss?[boss]:[])].filter(e=>dist(e,player)<=360)
+        .sort((a,b)=>dist(a,player)-dist(b,player));
+      if(pool.length){
+        const n=Math.min(1+l.level, pool.length);
+        for(let i=0;i<n;i++){
+          const t=pool[i % pool.length];
+          bolts.push({x:t.x, y:t.y, life:0.18, max:0.18, color:'#fde047'});
+          damageEnemy(t, (22+(l.level-1)*9)*player.dmgMul);
+          burst(t.x,t.y,'#fde047',6,140);
+        }
+        beep(1200,0.08,'sawtooth',0.04);
+      }
+      l.cd=Math.max(0.45, 1.4-(l.level-1)*0.14);
+    }
+  }
+}
+function orbitBlades(){
+  const o=player.weapons.orbit; if(!o.level) return [];
+  const count=1+o.level, radius=72+(o.level-1)*9;
+  const arr=[];
+  for(let i=0;i<count;i++){
+    const a=o.angle + (i/count)*Math.PI*2;
+    arr.push({x:player.x+Math.cos(a)*radius, y:player.y+Math.sin(a)*radius, a});
+  }
+  return arr;
+}
+function updateOrbitHits(dt){
+  const blades=orbitBlades(); if(!blades.length) return;
+  const dmg=(14+(player.weapons.orbit.level-1)*7)*player.dmgMul;
+  const all=[...enemies, ...(boss?[boss]:[])];
+  for(const e of all){
+    e.orbitHitCd-=dt;
+    if(e.orbitHitCd>0) continue;
+    for(const b of blades){
+      if(Math.hypot(b.x-e.x, b.y-e.y) < b_radius()+e.r){
+        e.orbitHitCd=0.35;
+        const a=angleTo(player,e);
+        damageEnemy(e, dmg, Math.cos(a)*7, Math.sin(a)*7);
+        break;
+      }
+    }
+  }
+  function b_radius(){ return 13; }
+}
+
+/* ================= 레벨업 ================= */
+function gainXp(v){
+  xpTotal+=v; player.xp+=v;
+  while(player.xp>=player.xpNext){
+    player.xp-=player.xpNext; player.level++; pendingLevels++;
+    player.xpNext=xpNeeded(player.level);
+  }
+  if(pendingLevels>0 && state==='playing') openLevelUp();
+}
+function buildChoices(){
+  const pool=[];
+  for(const key of Object.keys(WEAPON_DEFS)){
+    const lv=player.weapons[key].level;
+    if(lv<MAX_LEVEL) pool.push({kind:'weapon', key, level:lv+1});
+  }
+  const stats=[
+    {kind:'stat', key:'dmg',    icon:'💪', name:'공격력 강화', desc:'모든 무기 데미지 +15%'},
+    {kind:'stat', key:'speed',  icon:'👟', name:'이동 속도',   desc:'이동 속도 +10%'},
+    {kind:'stat', key:'hp',     icon:'❤️', name:'체력 회복',   desc:'최대 체력 +20, 즉시 30 회복'},
+    {kind:'stat', key:'magnet', icon:'🧲', name:'자석 범위',   desc:'XP 젬 흡인 범위 +35%'},
+    {kind:'stat', key:'regen',  icon:'✨', name:'재생',        desc:'초당 체력 +1.2 회복'},
+  ];
+  // 무기 후보가 3개 미만이면 스탯으로 채우기
+  const shuffled=[...stats].sort(()=>Math.random()-0.5);
+  while(pool.length<3 && shuffled.length) pool.push(shuffled.pop());
+  // 무기 후보가 3개 이상이면 무작위 3개
+  if(pool.length>3){
+    for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
+    pool.length=3;
+  }
+  return pool;
+}
+function applyChoice(c){
+  if(c.kind==='weapon'){
+    player.weapons[c.key].level=c.level;
+    beep(880,0.1,'sine',0.06);
+  } else {
+    switch(c.key){
+      case 'dmg': player.dmgMul*=1.15; break;
+      case 'speed': player.speed*=1.10; break;
+      case 'hp': player.maxHp+=20; player.hp=Math.min(player.maxHp, player.hp+30); break;
+      case 'magnet': player.magnet*=1.35; break;
+      case 'regen': player.regen+=1.2; break;
+    }
+    beep(660,0.1,'sine',0.06);
+  }
+  updateWeaponChips();
+}
+function openLevelUp(){
+  state='levelup';
+  $('levelupSub').textContent=`Lv ${player.level} 달성! 보상을 하나 선택하세요`;
+  choicesEl.innerHTML='';
+  buildChoices().forEach((c,idx)=>{
+    const div=document.createElement('div');
+    div.className='choice'; div.tabIndex=0;
+    div.setAttribute('role','button'); div.setAttribute('aria-label', c.kind==='weapon'?WEAPON_DEFS[c.key].name:c.name);
+    if(c.kind==='weapon'){
+      const def=WEAPON_DEFS[c.key];
+      div.innerHTML=`<div class="icon">${def.icon}</div>
+        <span class="tag ${c.level===1?'new':'up'}">${c.level===1?'NEW 무기':'UPGRADE Lv '+c.level}</span>
+        <div class="name">${def.name}</div><div class="desc">${def.desc(c.level)}</div>
+        <div class="key">[ ${idx+1} ] 키 또는 클릭</div>`;
+    } else {
+      div.innerHTML=`<div class="icon">${c.icon}</div>
+        <span class="tag stat">능력 강화</span>
+        <div class="name">${c.name}</div><div class="desc">${c.desc}</div>
+        <div class="key">[ ${idx+1} ] 키 또는 클릭</div>`;
+    }
+    const pick=()=>{ applyChoice(c); pendingLevels--; if(pendingLevels>0){ openLevelUp(); } else { levelupEl.style.display='none'; state='playing'; lastTime=performance.now(); } };
+    div.addEventListener('click', pick);
+    div.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(); } });
+    choicesEl.appendChild(div);
+    div.dataset.choice = JSON.stringify(c);
+  });
+  levelupEl.style.display='flex';
+  const first=choicesEl.querySelector('.choice'); if(first) first.focus();
+}
+function updateWeaponChips(){
+  if(!player) return;
+  weaponsEl.innerHTML=Object.entries(WEAPON_DEFS).map(([k,def])=>{
+    const lv=player.weapons[k].level;
+    return `<div class="weapon-chip ${lv===0?'locked':''}">${def.icon} ${def.name} <span class="lv">${lv? 'Lv '+lv : '미획득'}</span></div>`;
+  }).join('');
+  weaponCountText.textContent = Object.values(player.weapons).filter(w=>w.level>0).length;
+}
+
+/* ================= 게임 종료 ================= */
+function endGame(win, msg){
+  if(state==='ended') return;
+  state='ended';
+  hudEl.style.display='none'; bossWrap.style.display='none';
+  levelupEl.style.display='none'; pauseOverlay.style.display='none';
+  $('resultTitle').textContent = win ? '🏆 승리!' : '💀 패배';
+  $('resultTitle').className = 'result ' + (win?'win':'lose');
+  $('resultMsg').textContent = msg;
+  $('finalStats').innerHTML =
+    `생존 시간 <b>${formatTime(elapsed)}</b> / 5:00 &nbsp;·&nbsp; 최종 레벨 <b>${player.level}</b><br>`+
+    `처치 <b>${kills}</b>마리 &nbsp;·&nbsp; 획득 XP <b>${xpTotal}</b><br>`+
+    Object.entries(WEAPON_DEFS).map(([k,d])=>`${d.icon} ${d.name} Lv ${player.weapons[k].level||'-'}`).join(' &nbsp;·&nbsp; ');
+  endOverlay.style.display='flex';
+  beep(win?880:160, win?0.4:0.5, win?'sine':'sawtooth', 0.08);
+}
+
+/* ================= 업데이트 ================= */
+let spawnTimer=0;
+function update(dt){
+  elapsed += dt;
+  if(elapsed>=TOTAL_TIME){ elapsed=TOTAL_TIME; endGame(true, '5분을 버텼습니다! 밤을 이기셨습니다. 🎉'); return; }
+  if(elapsed>=BOSS_AT) spawnBoss();
+
+  // 이동
+  let mx=0, my=0;
+  if(keys.has('w')||keys.has('arrowup')) my-=1;
+  if(keys.has('s')||keys.has('arrowdown')) my+=1;
+  if(keys.has('a')||keys.has('arrowleft')) mx-=1;
+  if(keys.has('d')||keys.has('arrowright')) mx+=1;
+  const len=Math.hypot(mx,my);
+  if(len>0){ mx/=len; my/=len; player.facing=mx||player.facing; player.walkPhase+=dt*11; }
+  player.x+=mx*player.speed*dt; player.y+=my*player.speed*dt;
+  if(player.regen>0) player.hp=Math.min(player.maxHp, player.hp+player.regen*dt);
+  player.hurtCd-=dt; player.flash-=dt;
+
+  // 스폰
+  spawnTimer-=dt;
+  const interval=Math.max(0.28, 1.15 - (elapsed/TOTAL_TIME)*0.85);
+  if(spawnTimer<=0){ spawnEnemy(); spawnTimer=interval; if(elapsed>150 && Math.random()<0.4) spawnEnemy(); }
+
+  updateWeapons(dt);
+
+  // 투사체
+  for(let i=projectiles.length-1;i>=0;i--){
+    const p=projectiles[i]; p.x+=p.vx*dt; p.y+=p.vy*dt; p.life-=dt;
+    const all=[...enemies, ...(boss?[boss]:[])];
+    let hit=false;
+    for(const e of all){
+      if(Math.hypot(p.x-e.x, p.y-e.y) < p.r+e.r){
+        const a=Math.atan2(p.vy,p.vx);
+        damageEnemy(e, p.dmg, Math.cos(a)*8, Math.sin(a)*8);
+        burst(p.x,p.y,p.color,4,90); hit=true; break;
+      }
+    }
+    if(hit||p.life<=0) projectiles.splice(i,1);
+  }
+
+  // 적 AI + 분리
+  const all=[...enemies, ...(boss?[boss]:[])];
+  for(const e of all){
+    e.flash-=dt; e.phase+=dt*3;
+    const a=angleTo(e,player);
+    let vx=Math.cos(a)*e.speed, vy=Math.sin(a)*e.speed;
+    if(boss && e===boss){
+      // 보스 패턴: 주기적 돌진 + 소환
+      e.dashCd-=dt; e.summonCd-=dt;
+      if(e.dashing>0){ e.dashing-=dt; vx=Math.cos(e.dashAng)*e.speed*3.2; vy=Math.sin(e.dashAng)*e.speed*3.2; }
+      else if(e.dashCd<=0){ e.dashing=0.55; e.dashAng=a; e.dashCd=4.2; shake=Math.max(shake,5); }
+      if(e.summonCd<=0){ e.summonCd=5; for(let i=0;i<4;i++) spawnEnemy('normal'); burst(e.x,e.y,'#dc2626',16,160); }
+    }
+    // 약한 분리력
+    for(const o of all){
+      if(o!==e){
+        const d=Math.hypot(e.x-o.x, e.y-o.y), min=e.r+o.r;
+        if(d>0 && d<min){ vx+=(e.x-o.x)/d*55; vy+=(e.y-o.y)/d*55; }
+      }
+    }
+    e.x+=vx*dt; e.y+=vy*dt;
+    e.atkCd-=dt;
+    if(dist(e,player) < e.r+player.r && e.atkCd<=0){ e.atkCd=0.85; hurtPlayer(e.dmg); }
+  }
+  updateOrbitHits(dt);
+  enemies=enemies.filter(e=>e.hp>0);
+
+  // 젬
+  for(let i=gems.length-1;i>=0;i--){
+    const g=gems[i], d=dist(g,player);
+    if(d<player.magnet){ const a=angleTo(g,player); g.x+=Math.cos(a)*420*dt; g.y+=Math.sin(a)*420*dt; }
+    if(d<player.r+12){ gems.splice(i,1); gainXp(g.value); if(state!=='playing') return; beep(980,0.04,'sine',0.025); }
+  }
+
+  // 파티클 / 이펙트
+  for(let i=particles.length-1;i>=0;i--){ const p=particles[i]; p.x+=p.vx*dt; p.y+=p.vy*dt; p.vx*=0.92; p.vy*=0.92; p.life-=dt; if(p.life<=0) particles.splice(i,1); }
+  for(let i=bolts.length-1;i>=0;i--){ bolts[i].life-=dt; if(bolts[i].life<=0) bolts.splice(i,1); }
+  for(let i=floaters.length-1;i>=0;i--){ const f=floaters[i]; f.y-=38*dt; f.life-=dt; if(f.life<=0) floaters.splice(i,1); }
+  if(shake>0) shake=Math.max(0, shake-30*dt);
+}
+
+/* ================= 그리기 ================= */
+function drawBackground(){
+  const camX=player.x-W/2, camY=player.y-H/2;
+  ctx.fillStyle='#131c14'; ctx.fillRect(0,0,W,H);
+  const tile=64;
+  ctx.strokeStyle='rgba(255,255,255,0.05)'; ctx.lineWidth=1;
+  ctx.beginPath();
+  const ox=((-camX)%tile+tile)%tile, oy=((-camY)%tile+tile)%tile;
+  for(let x=ox;x<=W;x+=tile){ ctx.moveTo(x,0); ctx.lineTo(x,H); }
+  for(let y=oy;y<=H;y+=tile){ ctx.moveTo(0,y); ctx.lineTo(W,y); }
+  ctx.stroke();
+  // 결정적 장식: 타일별 가끔 풀/돌
+  ctx.fillStyle='rgba(52,211,153,0.10)';
+  const startTx=Math.floor(camX/tile)-1, endTx=startTx+Math.ceil(W/tile)+2;
+  const startTy=Math.floor(camY/tile)-1, endTy=startTy+Math.ceil(H/tile)+2;
+  for(let tx=startTx; tx<=endTx; tx++) for(let ty=startTy; ty<=endTy; ty++){
+    const h1=Math.abs(Math.sin(tx*127.1+ty*311.7)*43758.5453)%1;
+    if(h1<0.16){
+      const px=tx*tile+((h1*997)%40)+12, py=ty*tile+((h1*613)%40)+12;
+      ctx.beginPath(); ctx.ellipse(px-camX, py-camY, 16, 7, 0, 0, Math.PI*2); ctx.fill();
+    }
+  }
+}
+function drawEnemy(e){
+  const x=e.x-player.x+W/2, y=e.y-player.y+H/2;
+  if(x<-60||x>W+60||y<-60||y>H+60) return;
+  const wob=Math.sin(e.phase)*0.12;
+  ctx.save(); ctx.translate(x,y);
+  ctx.fillStyle='rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(0,e.r*0.85,e.r*0.9,e.r*0.35,0,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = e.flash>0 ? '#ffffff' : e.color;
+  ctx.beginPath(); ctx.arc(0,0,e.r,0,Math.PI*2); ctx.fill();
+  ctx.rotate(wob);
+  // 눈
+  ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(-e.r*0.35,-e.r*0.15,e.r*0.22,0,Math.PI*2); ctx.arc(e.r*0.35,-e.r*0.15,e.r*0.22,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#111'; ctx.beginPath(); ctx.arc(-e.r*0.35,-e.r*0.1,e.r*0.11,0,Math.PI*2); ctx.arc(e.r*0.35,-e.r*0.1,e.r*0.11,0,Math.PI*2); ctx.fill();
+  ctx.restore();
+  // 체력바 (HP가 깎였을 때만)
+  if(e.hp<e.maxHp && e.type!=='boss'){
+    ctx.fillStyle='rgba(0,0,0,.5)'; ctx.fillRect(x-e.r, y-e.r-9, e.r*2, 4);
+    ctx.fillStyle='#34d399'; ctx.fillRect(x-e.r, y-e.r-9, e.r*2*Math.max(0,e.hp/e.maxHp), 4);
+  }
+}
+function draw(){
+  ctx.save();
+  if(shake>0) ctx.translate(rand(-shake,shake), rand(-shake,shake));
+  drawBackground();
+  // 젬
+  for(const g of gems){
+    const x=g.x-player.x+W/2, y=g.y-player.y+H/2;
+    ctx.fillStyle = g.value>=10 ? '#60a5fa' : '#22c55e';
+    ctx.save(); ctx.translate(x,y); ctx.rotate(Math.PI/4); ctx.fillRect(-g.r*0.7,-g.r*0.7,g.r*1.4,g.r*1.4); ctx.restore();
+  }
+  for(const e of enemies) drawEnemy(e);
+  if(boss){
+    const b=boss, x=b.x-player.x+W/2, y=b.y-player.y+H/2;
+    ctx.save(); ctx.translate(x,y);
+    ctx.fillStyle='rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.ellipse(0,b.r*0.9,b.r*0.95,b.r*0.38,0,0,Math.PI*2); ctx.fill();
+    const pulse=1+Math.sin(performance.now()/180)*0.04;
+    ctx.scale(pulse,pulse);
+    ctx.fillStyle=b.flash>0?'#fff':'#7f1d1d';
+    ctx.beginPath(); ctx.arc(0,0,b.r,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle=b.flash>0?'#fecaca':'#dc2626';
+    ctx.beginPath(); ctx.arc(0,0,b.r*0.68,0,Math.PI*2); ctx.fill();
+    // 뿔
+    ctx.fillStyle='#fde68a';
+    ctx.beginPath(); ctx.moveTo(-b.r*0.7,-b.r*0.6); ctx.lineTo(-b.r*1.15,-b.r*1.25); ctx.lineTo(-b.r*0.3,-b.r*0.85); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(b.r*0.7,-b.r*0.6); ctx.lineTo(b.r*1.15,-b.r*1.25); ctx.lineTo(b.r*0.3,-b.r*0.85); ctx.fill();
+    // 눈 (빨간)
+    ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(-b.r*0.3,-b.r*0.1,b.r*0.18,0,Math.PI*2); ctx.arc(b.r*0.3,-b.r*0.1,b.r*0.18,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#dc2626'; ctx.beginPath(); ctx.arc(-b.r*0.3,-b.r*0.05,b.r*0.09,0,Math.PI*2); ctx.arc(b.r*0.3,-b.r*0.05,b.r*0.09,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+  // 투사체
+  for(const p of projectiles){
+    const x=p.x-player.x+W/2, y=p.y-player.y+H/2;
+    ctx.save(); ctx.translate(x,y); ctx.rotate(p.rot);
+    ctx.fillStyle=p.color; ctx.fillRect(-10,-3,20,6);
+    ctx.fillStyle='#fff'; ctx.fillRect(6,-2,5,4);
+    ctx.restore();
+  }
+  // 회전검
+  for(const b of orbitBlades()){
+    const x=b.x-player.x+W/2, y=b.y-player.y+H/2;
+    ctx.save(); ctx.translate(x,y); ctx.rotate(b.a+Math.PI/2);
+    ctx.fillStyle='#bae6fd'; ctx.beginPath(); ctx.moveTo(0,-16); ctx.lineTo(7,10); ctx.lineTo(-7,10); ctx.closePath(); ctx.fill();
+    ctx.fillStyle='#fff'; ctx.fillRect(-2,-16,4,20);
+    ctx.restore();
+  }
+  // 번개
+  for(const b of bolts){
+    const a=1-(b.life/b.max), x=b.x-player.x+W/2, y=b.y-player.y+H/2;
+    ctx.strokeStyle=`rgba(253,224,71,${1-a})`; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(x+rand(-6,6), y-90);
+    for(let i=0;i<4;i++) ctx.lineTo(x+rand(-14,14), y-90+(i+1)*22);
+    ctx.lineTo(x,y); ctx.stroke();
+  }
+  // 플레이어
+  {
+    const px=W/2, py=H/2, bob=Math.sin(player.walkPhase)*2;
+    ctx.fillStyle='rgba(0,0,0,0.4)'; ctx.beginPath(); ctx.ellipse(px, py+player.r*0.9, player.r*0.95, player.r*0.4, 0, 0, Math.PI*2); ctx.fill();
+    ctx.save(); ctx.translate(px, py+bob*0.3);
+    ctx.fillStyle=player.flash>0?'#fff':'#22d3ee';
+    ctx.beginPath(); ctx.arc(0,0,player.r,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#0e7490'; ctx.beginPath(); ctx.arc(0,0,player.r*0.62,0,Math.PI*2); ctx.fill();
+    // 방향 눈
+    const ex=player.facing*5;
+    ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(ex-5,-4,4.5,0,Math.PI*2); ctx.arc(ex+5,-4,4.5,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#111'; ctx.beginPath(); ctx.arc(ex-5,-4,2.2,0,Math.PI*2); ctx.arc(ex+5,-4,2.2,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+  // 파티클 / 플로터
+  for(const p of particles){
+    ctx.globalAlpha=Math.max(0,p.life/p.max);
+    ctx.fillStyle=p.color; ctx.beginPath(); ctx.arc(p.x-player.x+W/2, p.y-player.y+H/2, p.r, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  ctx.font='700 13px sans-serif'; ctx.textAlign='center';
+  for(const f of floaters){
+    ctx.globalAlpha=Math.max(0,f.life/f.max);
+    ctx.fillStyle=f.color; ctx.fillText(f.text, f.x-player.x+W/2, f.y-player.y+H/2);
+  }
+  ctx.globalAlpha=1;
+  ctx.restore();
+}
+
+/* ================= HUD ================= */
+function formatTime(s){
+  const rem=Math.max(0, Math.ceil(TOTAL_TIME-s));
+  return `${Math.floor(rem/60)}:${String(rem%60).padStart(2,'0')}`;
+}
+function updateHUD(){
+  timeText.textContent=formatTime(elapsed);
+  hpText.textContent=`${Math.max(0,Math.ceil(player.hp))} / ${player.maxHp}`;
+  hpFill.style.width=(clamp(player.hp/player.maxHp,0,1)*100)+'%';
+  xpText.textContent=`${player.xp} / ${player.xpNext}`;
+  xpFill.style.width=(clamp(player.xp/player.xpNext,0,1)*100)+'%';
+  levelText.textContent=player.level;
+  killText.textContent=kills;
+  xpTotalText.textContent=xpTotal;
+  if(boss) bossFill.style.width=(clamp(boss.hp/boss.maxHp,0,1)*100)+'%';
+}
+
+/* ================= 루프 ================= */
+function loop(now){
+  requestAnimationFrame(loop);
+  const dt=Math.min(0.033, (now-lastTime)/1000 || 0.016);
+  lastTime=now;
+  if(state==='playing'){ update(dt); draw(); updateHUD(); }
+  else if(state!=='start' && player){ draw(); updateHUD(); }
+}
+
+/* ================= 입력 ================= */
+window.addEventListener('keydown', e=>{
+  const k=e.key.toLowerCase();
+  if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)) e.preventDefault();
+  keys.add(k);
+  if(k==='enter'||k===' '){
+    if(state==='start') startGame();
+    else if(state==='ended') startGame();
+  }
+  if((k==='p'||k==='escape')){
+    if(state==='playing'){ state='paused'; pauseOverlay.style.display='flex'; }
+    else if(state==='paused'){ state='playing'; pauseOverlay.style.display='none'; lastTime=performance.now(); }
+  }
+  if(k==='r' && (state==='ended'||state==='paused')) startGame();
+  if(state==='levelup' && ['1','2','3'].includes(k)){
+    const el=choicesEl.children[Number(k)-1];
+    if(el) el.click();
+  }
+});
+window.addEventListener('keyup', e=>keys.delete(e.key.toLowerCase()));
+window.addEventListener('blur', ()=>{ if(state==='playing'){ state='paused'; pauseOverlay.style.display='flex'; } keys.clear(); });
+
+function startGame(){
+  resetGame();
+  startOverlay.style.display='none'; endOverlay.style.display='none'; pauseOverlay.style.display='none'; levelupEl.style.display='none';
+  hudEl.style.display='block';
+  state='playing'; lastTime=performance.now();
+  beep(523,0.1,'sine',0.06);
+}
+
+$('startBtn').addEventListener('click', startGame);
+$('restartBtn').addEventListener('click', startGame);
+$('resumeBtn').addEventListener('click', ()=>{ state='playing'; pauseOverlay.style.display='none'; lastTime=performance.now(); });
+
+resetGame();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

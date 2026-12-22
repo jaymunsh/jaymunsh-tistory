@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse Glimmer 1.5와 Qwen4, Qwen3.8 27B: 같은 과제 두 가지</title>
+<style>
+  :root { --bg:#fafaf8; --fg:#1d1d1f; --muted:#666; --line:#e2e2dc; --card:#fff; --accent:#b4501e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#16171a; --fg:#ececec; --muted:#a0a0a0; --line:#33353a; --card:#1f2024; --accent:#f08a4b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+  main { max-width: 1080px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: clamp(1.5rem, 4vw, 2.1rem); line-height:1.3; margin: 0 0 12px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 12px; }
+  p { margin: 0 0 12px; }
+  .lead { color: var(--muted); max-width: 46em; }
+  a { color: var(--accent); }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: .95rem; }
+  th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  td { font-variant-numeric: tabular-nums; }
+  tr:last-child th, tr:last-child td { border-bottom: 0; }
+  thead th { background: color-mix(in srgb, var(--line) 45%, transparent); }
+  tbody th { font-weight: 600; color: var(--muted); }
+  .note { color: var(--muted); font-size: .9rem; margin-top: 10px; }
+  .cards { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
+  .card h3 { margin: 0 0 4px; font-size: 1.1rem; }
+  .card .sub { color: var(--muted); font-size: .88rem; margin-bottom: 12px; }
+  .shots { display: grid; grid-template-columns: 3fr 1fr; gap: 8px; align-items: start; }
+  .shots img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 4px; }
+  .shots figure { margin: 0; }
+  .shots figcaption { font-size: .75rem; color: var(--muted); text-align: center; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 12px 0; font-size: .92rem; }
+  dt { color: var(--muted); }
+  dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .open { display: inline-block; padding: 8px 14px; border: 1px solid var(--accent); border-radius: 6px; text-decoration: none; font-weight: 600; }
+  .open:hover { background: var(--accent); color: var(--card); }
+  footer { margin-top: 48px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Muse Glimmer 1.5와 Qwen4, Qwen3.8 27B: 같은 과제 두 가지</h1>
+  <p class="lead">M1 Max 64GB에서 뱀파이어 서바이버 미니 게임과 간사이 여행 랜딩 페이지, 두 과제를 로컬 모델에 맡긴 결과입니다. 각 조건을 한 번씩만 돌렸고, 모델이 만든 파일은 고치지 않고 그대로 올렸습니다.</p>
+  <p class="lead">토큰은 서버 로그 합계이며, 입력에는 요청마다 다시 보낸 문맥이 들어 있습니다.</p>
+
+  <h2>과제 1. 뱀파이어 서바이버 미니 게임</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>모델</th><th>도구 · 문맥 · 추론</th><th>시간</th><th>요청</th><th>입력 (그중 캐시)</th><th>출력</th><th>속도</th><th>결과</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Muse</th><td>OpenCode · 300K · xhigh</td><td>22.8분</td><td>12</td><td>300,250 (271,072)</td><td>18,691</td><td>18.4 tok/s</td><td>작동</td></tr>
+        <tr><th>Muse</th><td>OpenCode · 300K · low</td><td>9.0분</td><td>5</td><td>78,617 (63,680)</td><td>7,860</td><td>21.6 tok/s</td><td>실행 오류로 게임이 안 됨</td></tr>
+        <tr><th>Qwen4</th><td>OpenCode · 300K · low</td><td>18.6분</td><td>28</td><td>2,145,722 (2,046,432)</td><td>82,010</td><td>93 tok/s</td><td>작동</td></tr>
+        <tr><th>Qwen3.8 27B</th><td>Qwen Code · 128K · low</td><td>52.8분</td><td>15</td><td>966,400 (889,920)</td><td>61,892</td><td>26.4 tok/s</td><td>작동</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">같은 요청 문장을 썼지만 엔진과 도구 버전이 서로 다릅니다. 추론 강도도 섞여 있어, 작동한 Muse 게임은 xhigh이고 나머지는 low입니다. Qwen3.8 27B는 도구(Qwen Code)와 문맥(128K)도 다릅니다.</p>
+
+  <h2>과제 2. 간사이 랜딩 페이지</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>모델 (엔진)</th><th>시간</th><th>요청</th><th>입력 (그중 캐시)</th><th>출력</th><th>속도</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Muse (Splash 1.9.1)</th><td>11.2분</td><td>4</td><td>108,095 (75,680)</td><td>9,347</td><td>20.3 tok/s</td></tr>
+        <tr><th>Qwen4 (Splash 1.7.6)</th><td>23.8분</td><td>48</td><td>2,948,068 (2,722,336)</td><td>76,269</td><td>95.3 tok/s</td></tr>
+        <tr><th>Qwen4 (Kapitsa 0.2.43)</th><td>9.2분</td><td>-</td><td>220,130 (171,601)</td><td>17,553</td><td>41.7 tok/s</td></tr>
+        <tr><th>Qwen3.8 27B (Splash 1.7.0)</th><td>21.8분</td><td>-</td><td>404,250 (364,672)</td><td>20,160</td><td>20.9 tok/s</td></tr>
+        <tr><th>Qwen3.8 27B (Kapitsa 0.2.37)</th><td>27.6분</td><td>11</td><td>593,128 (556,153)</td><td>31,408</td><td>26.3 tok/s</td></tr>
+        <tr><th>Inkling-2-Mini (Splash 1.7.4)</th><td>7.0분</td><td>8</td><td>234,636 (200,608)</td><td>16,525</td><td>49.6 tok/s</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">모두 Qwen Code, 128K 문맥, 추론 강도 low, temperature 0입니다. 엔진과 도구 버전은 서로 다릅니다. 과제 1의 작동한 Muse 게임은 xhigh였지만 이 페이지는 low입니다. Muse가 도는 중 다른 모델이 메모리에 함께 올라와 있어 시간과 속도가 영향을 받았을 수 있습니다. “-”는 요청 수 기록이 없는 칸입니다.</p>
+
+  <h2>게임 열어 보기</h2>
+  <p class="note">키보드(WASD 또는 방향키)로 움직이는 게임이라 데스크톱에서 여는 편이 좋습니다.</p>
+  <div class="cards">
+    <article class="card">
+      <h3>Muse Glimmer 1.5 (xhigh)</h3>
+      <div class="sub">OpenCode · 300K · 추론 xhigh</div>
+      <div class="shots">
+        <figure><img src="shots/game-muse-xhigh-desktop.webp" width="1280" height="800" loading="lazy" alt="Muse xhigh 게임 데스크톱 화면"><figcaption>데스크톱 1280</figcaption></figure>
+        <figure><img src="shots/game-muse-xhigh-mobile.webp" width="390" height="844" loading="lazy" alt="Muse xhigh 게임 휴대폰 화면"><figcaption>휴대폰 390</figcaption></figure>
+      </div>
+      <dl><dt>파일 크기</dt><dd>34,431바이트</dd><dt>결과</dt><dd>작동</dd><dt>흠</dt><dd>끝 화면의 “생존 시간”에 남은 시간이 나와, 5분을 버티면 0:00으로 보입니다.</dd></dl>
+      <a class="open" href="game-muse-xhigh.html">열어 보기</a>
+    </article>
+    <article class="card">
+      <h3>Muse Glimmer 1.5 (low) · 실행 안 됨</h3>
+      <div class="sub">OpenCode · 300K · 추론 low</div>
+      <div class="shots">
+        <figure><img src="shots/game-muse-low-desktop.webp" width="1280" height="800" loading="lazy" alt="Muse low 게임의 오류 상태 데스크톱 화면"><figcaption>데스크톱 1280</figcaption></figure>
+        <figure><img src="shots/game-muse-low-mobile.webp" width="390" height="844" loading="lazy" alt="Muse low 게임의 오류 상태 휴대폰 화면"><figcaption>휴대폰 390</figcaption></figure>
+      </div>
+      <dl><dt>파일 크기</dt><dd>20,356바이트</dd><dt>결과</dt><dd>실행 안 됨. 시작을 눌러도 시간만 흐르고 게임 화면은 비어 있습니다.</dd><dt>오류</dt><dd><code>Cannot read properties of undefined (reading 'icon')</code></dd></dl>
+      <a class="open" href="game-muse-low.html">열어 보기</a>
+    </article>
+    <article class="card">
+      <h3>Qwen4 35B-A3B</h3>
+      <div class="sub">OpenCode · 300K · 추론 low</div>
+      <div class="shots">
+        <figure><img src="shots/game-qwen4-desktop.webp" width="1280" height="800" loading="lazy" alt="Qwen4 게임 데스크톱 화면"><figcaption>데스크톱 1280</figcaption></figure>
+        <figure><img src="shots/game-qwen4-mobile.webp" width="390" height="844" loading="lazy" alt="Qwen4 게임 휴대폰 화면"><figcaption>휴대폰 390</figcaption></figure>
+      </div>
+      <dl><dt>파일 크기</dt><dd>42,029바이트</dd><dt>결과</dt><dd>작동</dd></dl>
+      <a class="open" href="game-qwen4.html">열어 보기</a>
+    </article>
+    <article class="card">
+      <h3>Qwen3.8 27B</h3>
+      <div class="sub">Qwen Code · 128K · 추론 low</div>
+      <div class="shots">
+        <figure><img src="shots/game-27b-desktop.webp" width="1280" height="800" loading="lazy" alt="Qwen3.8 27B 게임 데스크톱 화면"><figcaption>데스크톱 1280</figcaption></figure>
+        <figure><img src="shots/game-27b-mobile.webp" width="390" height="844" loading="lazy" alt="Qwen3.8 27B 게임 휴대폰 화면"><figcaption>휴대폰 390</figcaption></figure>
+      </div>
+      <dl><dt>파일 크기</dt><dd>45,518바이트</dd><dt>결과</dt><dd>작동</dd><dt>참고</dt><dd>앞선 글에서 공개한 파일입니다.</dd></dl>
+      <a class="open" href="../qwen38-27b-vs-flash-next/c-splash.html">열어 보기</a>
+    </article>
+  </div>
+
+  <h2>간사이 페이지 열어 보기</h2>
+  <div class="cards">
+    <article class="card">
+      <h3>Muse Glimmer 1.5</h3>
+      <div class="sub">Splash 1.9.1</div>
+      <div class="shots">
+        <figure><img src="shots/kansai-muse-desktop.webp" width="1280" height="800" loading="lazy" alt="Muse 간사이 페이지 데스크톱 화면"><figcaption>데스크톱 1280</figcaption></figure>
+        <figure><img src="shots/kansai-muse-mobile.webp" width="390" height="844" loading="lazy" alt="Muse 간사이 페이지 휴대폰 화면"><figcaption>휴대폰 390</figcaption></figure>
+      </div>
+      <dl><dt>파일 크기</dt><dd>26,444바이트</dd><dt>흠</dt><dd>휴대폰 폭에서 위쪽 옆 여백이 없습니다. 에이칸도 카드에 니시키 시장 사진이 들어갔습니다.</dd></dl>
+      <a class="open" href="kansai-muse.html">열어 보기</a>
+    </article>
+    <article class="card">
+      <h3>Qwen4 35B-A3B</h3>
+      <div class="sub">Splash 1.7.6</div>
+      <div class="shots">
+        <figure><img src="../qwen4-inkling-27b/shots/qwen4-35b-a3b-desktop.webp" width="1280" height="800" loading="lazy" alt="Qwen4 간사이 페이지 데스크톱 화면"><figcaption>데스크톱 1280</figcaption></figure>
+        <figure><img src="../qwen4-inkling-27b/shots/qwen4-35b-a3b-mobile.webp" width="390" height="844" loading="lazy" alt="Qwen4 간사이 페이지 휴대폰 화면"><figcaption>휴대폰 390</figcaption></figure>
+      </div>
+      <dl><dt>파일 크기</dt><dd>90,568바이트</dd></dl>
+      <a class="open" href="../qwen4-inkling-27b/qwen4-35b-a3b.html">열어 보기</a>
+    </article>
+    <article class="card">
+      <h3>Qwen3.8 27B</h3>
+      <div class="sub">Kapitsa 0.2.37</div>
+      <div class="shots">
+        <figure><img src="../qwen4-inkling-27b/shots/qwen38-27b-desktop.webp" width="1280" height="800" loading="lazy" alt="Qwen3.8 27B 간사이 페이지 데스크톱 화면"><figcaption>데스크톱 1280</figcaption></figure>
+        <figure><img src="../qwen4-inkling-27b/shots/qwen38-27b-mobile.webp" width="390" height="844" loading="lazy" alt="Qwen3.8 27B 간사이 페이지 휴대폰 화면"><figcaption>휴대폰 390</figcaption></figure>
+      </div>
+      <dl><dt>파일 크기</dt><dd>63,412바이트</dd></dl>
+      <a class="open" href="../qwen4-inkling-27b/qwen38-27b.html">열어 보기</a>
+    </article>
+    <article class="card">
+      <h3>Inkling-2-Mini</h3>
+      <div class="sub">Splash 1.7.4</div>
+      <div class="shots">
+        <figure><img src="../qwen4-inkling-27b/shots/inkling-2-mini-desktop.webp" width="1280" height="800" loading="lazy" alt="Inkling-2-Mini 간사이 페이지 데스크톱 화면"><figcaption>데스크톱 1280</figcaption></figure>
+        <figure><img src="../qwen4-inkling-27b/shots/inkling-2-mini-mobile.webp" width="390" height="844" loading="lazy" alt="Inkling-2-Mini 간사이 페이지 휴대폰 화면"><figcaption>휴대폰 390</figcaption></figure>
+      </div>
+      <dl><dt>파일 크기</dt><dd>30,655바이트</dd></dl>
+      <a class="open" href="../qwen4-inkling-27b/inkling-2-mini.html">열어 보기</a>
+    </article>
+  </div>
+
+  <footer>
+    <p>관련 글: <a href="https://jaymunsh.tistory.com/101">Muse Glimmer 1.5 공개 글</a> · <a href="https://jaymunsh.tistory.com/102">64GB 로컬 모델 비교 글</a></p>
+    <p>간사이 페이지 사진의 출처와 라이선스는 <a href="source/images/CREDITS.json">source/images/CREDITS.json</a>에 있습니다.</p>
+  </footer>
+</main>
+</body>
+</html>

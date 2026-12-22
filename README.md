@@ -28,3 +28,13 @@
 - [qwen4-35b-a3b.html](https://jaymunsh.github.io/jaymunsh-tistory/qwen4-inkling-27b/qwen4-35b-a3b.html) — Qwen4 35B-A3B(MLX 4-bit, Splash)가 만든 결과
 
 랜딩 페이지 사진의 출처와 라이선스는 [source/images/CREDITS.json](qwen4-inkling-27b/source/images/CREDITS.json)에 있다.
+
+## muse-glimmer-1-5
+
+- [비교 페이지](https://jaymunsh.github.io/jaymunsh-tistory/muse-glimmer-1-5/) — 미니 게임과 간사이 랜딩 페이지, 같은 과제 두 가지의 결과와 수치
+- [game-muse-xhigh.html](https://jaymunsh.github.io/jaymunsh-tistory/muse-glimmer-1-5/game-muse-xhigh.html) — 뱀파이어 서바이버 미니 게임, Muse Glimmer 1.5(추론 xhigh)가 만든 결과
+- [game-muse-low.html](https://jaymunsh.github.io/jaymunsh-tistory/muse-glimmer-1-5/game-muse-low.html) — 같은 게임, Muse Glimmer 1.5(추론 low)가 만든 결과. 실행 오류로 게임이 안 된다
+- [game-qwen4.html](https://jaymunsh.github.io/jaymunsh-tistory/muse-glimmer-1-5/game-qwen4.html) — 같은 게임, Qwen4 35B-A3B(추론 low)가 만든 결과
+- [kansai-muse.html](https://jaymunsh.github.io/jaymunsh-tistory/muse-glimmer-1-5/kansai-muse.html) — 간사이 랜딩 페이지, Muse Glimmer 1.5(추론 low)가 만든 결과
+
+랜딩 페이지 사진의 출처와 라이선스는 [source/images/CREDITS.json](muse-glimmer-1-5/source/images/CREDITS.json)에 있다.

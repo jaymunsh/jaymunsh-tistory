@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>늦가을 간사이 — 오사카 · 교토 · 나라 3박 4일</title>
+<meta name="description" content="2026년 11월 늦가을, 오사카·교토·나라를 철도로 잇는 3박 4일 여행 랜딩 페이지. 단풍, 야간 조명, 먹거리와 교통 정보를 한곳에.">
+<style>
+:root{--ink:#241a12;--muted:#6f6257;--paper:#fffaf3;--card:#fff;--red:#c0392b;--verm:#e4572e;--gold:#d9a441;--green:#3d6b4f;--line:#eadfd2;--shadow:0 12px 32px rgba(60,35,15,.12);--r:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}
+img{max-width:100%;display:block} a{color:inherit} .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,250,243,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}.logo{font-weight:900;font-size:1.15rem;text-decoration:none}.logo span{color:var(--red)}
+.nav-links{display:flex;gap:20px;list-style:none;margin:0;padding:0}.nav-links a{text-decoration:none;font-weight:700;font-size:.95rem}.nav-links a:hover{color:var(--red)}
+.burger{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-size:1.1rem;cursor:pointer}
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#2b1a10}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,5,.15) 30%,rgba(20,10,5,.78))}
+.hero-inner{position:relative;z-index:2;padding:90px 0 56px;width:100%}
+.eyebrow{display:inline-block;background:var(--red);padding:6px 12px;border-radius:999px;font-weight:800;font-size:.85rem;letter-spacing:.04em}
+.hero h1{font-size:clamp(2.4rem,7vw,5rem);line-height:1.05;margin:18px 0 14px;max-width:760px}
+.hero p{font-size:clamp(1rem,2.4vw,1.25rem);max-width:680px;margin:0 0 24px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-block;text-decoration:none;font-weight:800;padding:13px 20px;border-radius:999px;background:var(--red);color:#fff;border:1px solid transparent}.btn.ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.7);color:#fff}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}.hero-meta span{background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.35);padding:7px 12px;border-radius:999px;font-size:.9rem}
+section{padding:72px 0}.kicker{color:var(--red);font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:.82rem}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.2;margin:8px 0 12px} .lead{color:var(--muted);max-width:760px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.card .ph{position:relative;aspect-ratio:4/3;overflow:hidden}.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.card:hover .ph img{transform:scale(1.05)}
+.card .body{padding:20px}.card h3{margin:0 0 8px;font-size:1.25rem}.tag{display:inline-block;background:#fdeee8;color:#9c2b1d;font-weight:800;font-size:.8rem;padding:4px 9px;border-radius:999px;margin-bottom:10px}
+.credit{font-size:.78rem;color:#8a7a6d;margin-top:12px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.filter-btn{border:1px solid var(--line);background:#fff;padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer}.filter-btn.active{background:var(--ink);color:#fff}
+.spot{display:none}.spot.show{display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}.stat b{font-size:1.7rem;display:block}.stat span{color:var(--muted);font-size:.9rem}
+.timeline{display:grid;gap:16px;margin-top:26px}.day{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+.day-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}.day-head h3{margin:0}.pill{background:#fff3d6;color:#7a5510;font-weight:800;padding:5px 11px;border-radius:999px;font-size:.85rem}
+.day ul{margin:14px 0 0;padding-left:20px}.day li{margin:7px 0}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:22px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f7ead9}tr:last-child td{border-bottom:0}
+.table-wrap{overflow-x:auto;margin-top:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.note{background:#fff8e6;border:1px solid #ecd9a0;border-radius:14px;padding:18px}
+.night{background:#1d1712;color:#fff;border-radius:24px;padding:34px}.night h2{color:#fff}.night .card{background:#2b211a;border-color:#453729;color:#fff}.night .credit{color:#c9b8a8}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}.gallery figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}.gallery img{aspect-ratio:4/3;width:100%;object-fit:cover}.gallery figcaption{padding:12px 14px;font-size:.9rem}.gallery .credit{padding:0 14px 14px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px}summary{font-weight:800;cursor:pointer}
+footer{background:#1d1712;color:#e8ddd0;padding:48px 0 32px}footer h2{color:#fff;font-size:1.4rem}.credits{columns:2;column-gap:32px;font-size:.88rem}.credits p{break-inside:avoid;margin:0 0 10px}.credits a{color:#f2c572}
+#topBtn{position:fixed;right:18px;bottom:18px;display:none;border:0;background:var(--red);color:#fff;width:48px;height:48px;border-radius:50%;font-size:1.3rem;cursor:pointer;box-shadow:var(--shadow);z-index:60}
+.reveal{opacity:0;transform:translateY(18px);transition:.6s}.reveal.visible{opacity:1;transform:none}
+@media(max-width:860px){.grid3,.gallery{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.burger{display:block}.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);flex-direction:column;padding:16px 20px;border-bottom:1px solid var(--line)}.nav-links.open{display:flex}.credits{columns:1}}
+@media(max-width:560px){.grid3,.gallery,.stats{grid-template-columns:1fr}section{padding:52px 0}.hero{min-height:78vh}.night{padding:24px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="#top">KANSAI <span>늦가을</span></a>
+<button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+<nav><ul class="nav-links" id="navLinks"><li><a href="#cities">도시</a></li><li><a href="#plan">3박 4일</a></li><li><a href="#night">야간 조명</a></li><li><a href="#food">먹거리</a></li><li><a href="#transport">교통</a></li><li><a href="#tips">실용 정보</a></li></ul></nav></div></header>
+
+<section class="hero" id="top"><img class="bg" src="source/images/kiyomizu-autumn.jpg" alt="단풍 아래 기요미즈데라">
+<div class="wrap hero-inner"><span class="eyebrow">2026년 11월 · 3박 4일</span>
+<h1>단풍으로 물든<br>간사이, 세 도시를<br>한 번에 걷다</h1>
+<p>오사카의 네온과 시장, 교토의 사찰과 야간 조명, 나라의 사슴과 대불. 철도로 30~60분이면 닿는 도시들을 늦가을의 빛으로 잇는 여행입니다.</p>
+<div class="hero-actions"><a class="btn" href="#plan">3박 4일 일정 보기</a><a class="btn ghost" href="#night">야간 조명 일정</a></div>
+<div class="hero-meta"><span>📍 오사카 · 교토 · 나라</span><span>🍁 11월 중순~하순 단풍</span><span>🚃 도시 간 30~60분</span><span>🌇 일몰 약 16:50</span></div></div></section>
+
+<section id="cities"><div class="wrap reveal"><p class="kicker">Three Cities</p><h2>도시별, 늦가을의 얼굴</h2><p class="lead">어느 도시에 묵든 당일치기로 다른 도시를 다녀올 수 있습니다. 관심 있는 도시를 골라 명소를 확인해 보세요.</p>
+<div class="filters" role="group" aria-label="도시 필터"><button class="filter-btn active" data-filter="all">전체</button><button class="filter-btn" data-filter="osaka">오사카</button><button class="filter-btn" data-filter="kyoto">교토</button><button class="filter-btn" data-filter="nara">나라</button></div>
+<div class="grid3">
+<article class="card spot show" data-city="osaka"><div class="ph"><img src="source/images/dotonbori-night.jpg" alt="밤의 도톤보리 운하와 네온사인" loading="lazy"></div><div class="body"><span class="tag">오사카 · 먹거리와 네온</span><h3>도톤보리에서 시작하는 밤</h3><p>글리코 간판 아래 오코노미야키와 타코야키, 구로몬 시장의 해산물. 낮보다 밤에 더 빛나는 미나미의 거리입니다.</p><p class="credit">사진: Martin Falbisoner, CC BY-SA 4.0</p></div></article>
+<article class="card spot show" data-city="osaka"><div class="ph"><img src="source/images/osaka-castle-autumn.jpg" alt="단풍 속 오사카성" loading="lazy"></div><div class="body"><span class="tag">오사카 · 역사</span><h3>단풍 속 오사카성</h3><p>천수각 입장 1,200엔 [추정], 공원 산책은 무료. 다니마치욘초메역에서 도보 약 20분입니다.</p><p class="credit">사진: 勇寿憲, CC BY-SA 3.0</p></div></article>
+<article class="card spot show" data-city="kyoto"><div class="ph"><img src="source/images/fushimi-inari.jpg" alt="후시미이나리 도리이 길" loading="lazy"></div><div class="body"><span class="tag">교토 · 신사</span><h3>천 개의 도리이, 후시미이나리</h3><p>24시간 무료 개방. 09시 이후 급격히 붐비니 아침 일찍 오르세요. 요쓰쓰지 왕복 약 1.5시간입니다.</p><p class="credit">사진: Basile Morin, CC BY-SA 4.0</p></div></article>
+<article class="card spot show" data-city="kyoto"><div class="ph"><img src="source/images/kodaiji.jpg" alt="고다이지 정원 단풍" loading="lazy"></div><div class="body"><span class="tag">교토 · 야간 조명</span><h3>고다이지 정원 라이트업</h3><p>10/23~12/13, 17:00~21:30 입장 · 800엔 [추정]. 산넨자카에서 도보 10분 거리입니다.</p><p class="credit">사진: lumoplank, CC0</p></div></article>
+<article class="card spot show" data-city="kyoto"><div class="ph"><img src="source/images/gion.jpg" alt="기온 하나미코지 목조 가옥" loading="lazy"></div><div class="body"><span class="tag">교토 · 골목</span><h3>기온 하나미코지</h3><p>목조 가옥이 늘어선 사유 골목. 촬영 금지 구역과 게이코·마이코 무단 촬영 금지를 꼭 지켜주세요.</p><p class="credit">사진: HAGAT hOMSZE, CC0</p></div></article>
+<article class="card spot show" data-city="nara"><div class="ph"><img src="source/images/nara-deer-autumn.jpg" alt="단풍 아래 나라 공원의 사슴" loading="lazy"></div><div class="body"><span class="tag">나라 · 사슴</span><h3>단풍 아래, 사슴과 함께</h3><p>나라 공원은 긴테쓰나라역에서 도보 5분. 사슴 센베이는 200엔 [예시]부터, 들고 있으면 몰려들 수 있습니다.</p><p class="credit">사진: Marek Ślusarczyk (Tupungato), CC BY 3.0</p></div></article>
+<article class="card spot show" data-city="nara"><div class="ph"><img src="source/images/todaiji.jpg" alt="도다이지 대불전" loading="lazy"></div><div class="body"><span class="tag">나라 · 대불</span><h3>도다이지 대불전</h3><p>11~3월 08:00~17:00 [추정]. 개문 직후가 한산합니다. 나라 공원에서 도보 약 10분입니다.</p><p class="credit">사진: Zairon, CC BY 4.0</p></div></article>
+<article class="card spot show" data-city="nara"><div class="ph"><img src="source/images/kasuga-taisha.jpg" alt="가스가타이샤 등롱" loading="lazy"></div><div class="body"><span class="tag">나라 · 등롱</span><h3>가스가타이샤의 석등롱</h3><p>도다이지에서 숲길을 도보 20분. 경내는 06:30~17:00 [예시], 무료입니다.</p><p class="credit">사진: Zairon, CC BY 4.0</p></div></article>
+<article class="card spot show" data-city="osaka"><div class="ph"><img src="source/images/shinsekai.jpg" alt="신세카이와 쓰텐카쿠" loading="lazy"></div><div class="body"><span class="tag">오사카 · 레트로</span><h3>신세카이 · 쓰텐카쿠</h3><p>쿠시카츠 거리와 레트로한 풍경. 전망대 10:00~20:00 · 1,200엔 [예시]입니다.</p><p class="credit">사진: Sakai Yayoi, CC0</p></div></article>
+</div></div></section>
+
+<section style="background:#f6ecdd"><div class="wrap reveal"><p class="kicker">At a Glance</p><h2>늦가을 간사이, 숫자만으로</h2>
+<div class="stats"><div class="stat"><b>30~60분</b><span>도시 간 대표 철도 소요</span></div><div class="stat"><b>16.9℃</b><span>교토 11월 평년 최고기온 [예시]</span></div><div class="stat"><b>약 16:50</b><span>11월 하순 오사카 일몰 [추정]</span></div><div class="stat"><b>3곳</b><span>11월 야간 조명 명소</span></div></div>
+<p class="lead" style="margin-top:18px">단풍 예보(2026): 교토 아라시야마는 11월 13일 무렵부터 물들기 시작한다는 전망도 있고, 붉은 단풍 절정은 12월 11일 무렵으로 늦게 잡히는 의견도 있습니다 [추정]. 히가시야마 일대는 11월 중하순이 전통적인 절정기로 알려져 있습니다.</p></div></section>
+
+<section id="plan"><div class="wrap reveal"><p class="kicker">Sample Itinerary</p><h2>3박 4일, 이렇게 걷기</h2><p class="lead">난바에 묵는 기준의 예시 일정입니다. 11/21(토)~23(월)은 일본 3연휴라 교토 주요 명소가 매우 붐빕니다 — 야간 조명은 날짜를 확인하세요.</p>
+<div class="timeline">
+<div class="day"><div class="day-head"><h3>1일차 · 도착과 도톤보리</h3><span class="pill">인천 → 간사이공항 → 난바</span></div><ul><li>인천 출발(예: 09:00~11:00대 편) → 간사이공항 T1 도착</li><li>난카이 라피트 난바행 약 34~38분 · 1,490엔 [추정]</li><li>숙소 짐 보관 후 도톤보리 · 신사이바시스지 산책 (난바역 도보 5분)</li><li>저녁: 오코노미야키 또는 타코야키</li></ul></div>
+<div class="day"><div class="day-head"><h3>2일차 · 교토 히가시야마</h3><span class="pill">게이한 특급 약 50분 · 430엔 [예시]</span></div><ul><li>아침 후시미이나리 (09시 이전 추천)</li><li>기요미즈데라 → 산넨자카 → 고다이지 → 야사카 신사 → 기온 하나미코지</li><li>니시키 시장 점심 (걸어 다니며 먹기 금지)</li><li>저녁: 고다이지 야간 조명 (17:00~21:30 입장)</li></ul></div>
+<div class="day"><div class="day-head"><h3>3일차 · 나라 당일치기</h3><span class="pill">긴테쓰 쾌속급행 약 40분 · 680엔 [추정]</span></div><ul><li>긴테쓰나라역 → 고후쿠지 → 나라 공원 → 도다이지 → 가스가타이샤</li><li>나라 공원 한 바퀴 3~4시간, 가키노하스시 점심</li><li>오후 오사카 복귀 후 신세카이 쿠시카츠</li></ul></div>
+<div class="day"><div class="day-head"><h3>4일차 · 오사카 마무리와 귀국</h3><span class="pill">간사이공항 출발 2시간 전 도착 권장</span></div><ul><li>오사카성 또는 우메다 스카이빌딩 전망대</li><li>구로몬 시장 아침 겸 간식</li><li>난카이 라피트 공항행 (막차 22:00) 또는 공항급행(23:50)</li></ul></div>
+</div></div></section>
+
+<section id="night"><div class="wrap reveal"><div class="night"><p class="kicker" style="color:#f2c572">Night Light-Up</p><h2>해가 지면, 단풍이 빛난다</h2><p style="color:#d8c9b8;max-width:720px">11월 하순 일몰은 약 16:50 [추정]. 야간 조명 명소는 일몰 직후부터 붐비니, 입장 시간을 미리 확인하세요.</p>
+<div class="grid3">
+<div class="card"><div class="ph"><img src="source/images/kodaiji.jpg" alt="고다이지 정원" loading="lazy"></div><div class="body"><span class="tag">10/23 ~ 12/13</span><h3>고다이지</h3><p>17:00~21:30 입장, 22:00 폐문 · 800엔 [추정]. 정원 프로젝션 매핑.</p><p class="credit">사진: lumoplank, CC0</p></div></div>
+<div class="card"><div class="ph"><img src="source/images/kiyomizu-autumn.jpg" alt="기요미즈데라 단풍" loading="lazy"></div><div class="body"><span class="tag">11/21 ~ 11/30</span><h3>기요미즈데라</h3><p>~21:00 입장, 21:30 폐문 · 500엔 [추정]. 예약 불필요. 11/21부터 시작.</p><p class="credit">사진: Martin Falbisoner, CC BY-SA 4.0</p></div></div>
+<div class="card"><div class="ph"><img src="source/images/nishiki.jpg" alt="니시키 시장" loading="lazy"></div><div class="body"><span class="tag">11/20 ~ 12/6</span><h3>에이칸도</h3><p>17:30~20:30 입장, 21:00 종료 · 1,000엔 [추정]. “단풍의 에이칸도”.</p><p class="credit">사진: Pitan, CC BY-SA 3.0 · 에이칸도 사진은 안내서 원본에 없음</p></div></div>
+</div></div></div></section>
+
+<section id="food"><div class="wrap reveal"><p class="kicker">Food</p><h2>도시마다 다른 맛</h2><p class="lead">오사카는 거리 음식, 교토는 유도후와 시장, 나라는 가키노하스시. 작은 가게·노점은 현금 위주인 경우가 많습니다.</p>
+<div class="gallery">
+<figure><img src="source/images/okonomiyaki.jpg" alt="오코노미야키" loading="lazy"><figcaption><b>오코노미야키</b> · 도톤보리, 1인 1,500~2,200엔 [예시]</figcaption><p class="credit">사진: Joli Rumi, CC BY-SA 4.0</p></figure>
+<figure><img src="source/images/takoyaki.jpg" alt="타코야키" loading="lazy"><figcaption><b>타코야키</b> · 8개 약 650엔 [추정]</figcaption><p class="credit">사진: City Foodsters, CC BY 2.0</p></figure>
+<figure><img src="source/images/kushikatsu.jpg" alt="쿠시카츠" loading="lazy"><figcaption><b>쿠시카츠</b> · 신세카이, 1인 약 2,000~3,000엔</figcaption><p class="credit">사진: Ajay Suresh, CC BY 2.0</p></figure>
+<figure><img src="source/images/kuromon.jpg" alt="구로몬 시장" loading="lazy"><figcaption><b>구로몬 시장</b> · 대개 09~17시, 현금 위주</figcaption><p class="credit">사진: Mr.ちゅらさん, CC BY-SA 4.0</p></figure>
+<figure><img src="source/images/yudofu.jpg" alt="유도후 정식" loading="lazy"><figcaption><b>유도후 정식</b> · 교토, 1인 3,000~4,000엔 [예시]</figcaption><p class="credit">사진: ZhengZhou, CC BY-SA 4.0</p></figure>
+<figure><img src="source/images/kakinoha-sushi.jpg" alt="가키노하스시" loading="lazy"><figcaption><b>가키노하스시</b> · 나라, 세트 약 1,600엔 [추정]</figcaption><p class="credit">사진: Kyu3a, CC BY-SA 4.0</p></figure>
+</div></div></section>
+
+<section id="transport" style="background:#f6ecdd"><div class="wrap reveal"><p class="kicker">Transport</p><h2>공항에서 도시 사이까지</h2><p class="lead">ICOCA(2,000엔, 보증금 500엔 포함 [확인]) 한 장으로 JR·지하철·사철·버스를 이용할 수 있습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>구간</th><th>대표 수단</th><th>소요</th><th>요금(편도)</th></tr></thead><tbody>
+<tr><td>간사이공항 → 오사카 난바</td><td>난카이 라피트</td><td>약 34~38분</td><td>1,490엔 [추정]</td></tr>
+<tr><td>오사카 요도야바시 → 교토 기온시조</td><td>게이한 특급</td><td>약 50분</td><td>430엔 [예시]</td></tr>
+<tr><td>오사카 우메다 → 교토 가와라마치</td><td>한큐 특급</td><td>약 44분</td><td>410엔 [예시]</td></tr>
+<tr><td>오사카역 → 교토역</td><td>JR 신쾌속</td><td>약 29분</td><td>580엔 [예시]</td></tr>
+<tr><td>오사카 난바 → 긴테쓰나라</td><td>긴테쓰 쾌속급행</td><td>약 40분</td><td>680엔 [추정]</td></tr>
+<tr><td>교토역 → 긴테쓰나라</td><td>긴테쓰 급행</td><td>약 45분</td><td>760엔 [예시]</td></tr>
+</tbody></table></div>
+<div class="two"><div class="note"><b>숙소 지역 팁</b><p>난바·신사이바시는 공항(난카이)과 나라(긴테쓰) 출발역이 가까워 당일치기가 편합니다. 교토역 앞은 교토 관광 시간이 최대지만 단풍철 요금이 급등합니다.</p></div>
+<div class="note"><b>막차 확인</b><p>난카이 라피트 난바→공항 막차 22:00, 공항급행 23:50 [예시]. 야간 조명 후 귀국 전 막차 시간을 꼭 확인하세요.</p></div></div></div></section>
+
+<section id="tips"><div class="wrap reveal"><p class="kicker">Practical</p><h2>출발 전, 이것만은</h2>
+<div class="two">
+<div><details open><summary>날씨와 옷차림</summary><p>11월 평년 최고 오사카 17.8℃ · 교토 16.9℃ · 나라 16.5℃ [추정/예시]. 아침저녁 일교차가 크고 비 오는 날이 한 달에 7~10일 [추정]이라 겉옷과 우비가 필요합니다.</p></details>
+<details><summary>면세 (2026-11-01부터 새 제도)</summary><p>소비세 10%를 내고 출국 시 공항 세관에서 환급받는 방식 [확인]. 출국 수속 전 세관 확인이 필요해 공항 도착을 평소보다 여유 있게 하세요.</p></details>
+<details><summary>결제와 통신</summary><p>대형 상점·편의점은 카드·IC 가능, 시장·노점은 현금 위주. eSIM 4일 무제한형 약 12,000원 [예시], 포켓 와이파이 1대 4일 약 20,000원 [예시].</p></details></div>
+<div><details><summary>매너</summary><p>오사카 에스컬레이터는 오른쪽에 서고 왼쪽을 비웁니다(도쿄와 반대). 길에 쓰레기통이 거의 없으니 편의점·역 쓰레기통을 이용하세요. 니시키 시장 등 걸어 다니며 먹기 금지 구역이 있습니다.</p></details>
+<details><summary>긴급 연락처</summary><p>경찰 110 / 구급·화재 119. 분실·도난 시 가까운 파출소(고반)에서 신고서를 받아 보험 청구에 사용합니다.</p></details>
+<details><summary>값 표시 규칙</summary><p>이 페이지의 요금·시간은 안내서 기준값입니다. [확인] 공식·다수 일치, [추정] 출처 간 차이 있음, [예시] 기준값으로 실제와 다를 수 있습니다. 환율 기준 100엔 = 920원 [예시].</p></details></div>
+</div></div></section>
+
+<footer><div class="wrap"><h2>사진 출처</h2><p style="color:#c9b8a8">모든 사진은 Wikimedia Commons에서 받았으며 각 라이선스를 따릅니다. 재사용 시 저작자와 라이선스를 표기해 주세요. 원본 메타데이터: <code>source/images/CREDITS.json</code></p>
+<div class="credits">
+<p>도톤보리 밤 — Martin Falbisoner, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></p>
+<p>후시미이나리 — Basile Morin, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></p>
+<p>기온 하나미코지 — HAGAT hOMSZE, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></p>
+<p>가키노하스시 — Kyu3a, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></p>
+<p>가스가타이샤 — Zairon, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></p>
+<p>기요미즈데라 단풍 — Martin Falbisoner, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></p>
+<p>고다이지 — lumoplank, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></p>
+<p>구로몬 시장 — Mr.ちゅらさん, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></p>
+<p>쿠시카츠 — Ajay Suresh, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></p>
+<p>나라 사슴 단풍 — Marek Ślusarczyk (Tupungato), <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a></p>
+<p>니시키 시장 — Pitan, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></p>
+<p>오코노미야키 — Joli Rumi, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></p>
+<p>오사카성 단풍 — 勇寿憲, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></p>
+<p>신세카이 — Sakai Yayoi, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></p>
+<p>타코야키 — City Foodsters, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></p>
+<p>도다이지 — Zairon, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></p>
+<p>유도후 — ZhengZhou, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></p>
+</div><p style="margin-top:28px;color:#9a8a7a;font-size:.85rem">© 2026 늦가을 간사이 랜딩 페이지 · 기준 데이터: source/kansai-guide.md (조사일 2026-10-25). 실시간 정보가 아니므로 출발 전 공식 정보를 확인하세요.</p></div></footer>
+<button id="topBtn" aria-label="맨 위로">↑</button>
+<script>
+const burger=document.getElementById('burger'),nav=document.getElementById('navLinks');
+burger.addEventListener('click',()=>{const open=nav.classList.toggle('open');burger.setAttribute('aria-expanded',open)});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+document.querySelectorAll('.filter-btn').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ const f=btn.dataset.filter;
+ document.querySelectorAll('.spot').forEach(card=>card.classList.toggle('show',f==='all'||card.dataset.city===f));
+}));
+const topBtn=document.getElementById('topBtn');
+addEventListener('scroll',()=>{topBtn.style.display=scrollY>600?'block':'none'},{passive:true});
+topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body></html>
